@@ -1,12 +1,11 @@
 # StudyHub
-> Developed by [Team 23](Arty,Ethan,Harrison,Daniel) for COMP 426: Modern Web Programming at UNC-Chapel Hill.
+> Developed by Team 23 (Arty, Ethan, Harrison, Daniel) for COMP 426: Modern Web Programming at UNC-Chapel Hill.
 ![TypeScript](https://img.shields.io/badge/-TypeScript-05122A?style=flat&logo=typescript)
 ![Next.js](https://img.shields.io/badge/-Next.js-05122A?style=flat&logo=nextdotjs)
 ![Shadcn/ui](https://img.shields.io/badge/-Shadcn_UI-05122A?style=flat&logo=shadcnui)
 ![Tailwind](https://img.shields.io/badge/-Tailwind-05122A?style=flat&logo=tailwindcss)
 ![Supabase](https://img.shields.io/badge/-Supabase-05122A?style=flat&logo=supabase)
 
-*Add some screenshots or graphics here that show your app being used!*
 
 StudyHub is a collaborative platform designed to help students connect, study together, and share resources. Our app creates dedicated spaces for course-specific study groups, real-time collaboration tools, and scheduling features to make studying with peers more effective and accessible.
 
@@ -78,29 +77,34 @@ Help students make informed decisions about classes and instructors.
 Custom channel type with rating system integration, either pulling from Rate My Professor or implementing an internal 5-star rating system stored in Supabase.
 
 ## Database Schema
-
-![Database Schema](path-to-your-database-schema-image.png)
-
-*Add description of your database schema here*
+<img width="572" alt="Screenshot 2025-04-06 at 19 37 51" src="https://github.com/user-attachments/assets/ef8f4158-6ff1-446b-a3fa-1b59ebd938f0" />
 
 ## High-Fidelity Prototype
 
+
 ### Study Channels
-![Study Channels Prototype](path-to-study-channels-prototype.png)
 - Enhanced version of existing channel structure with updated theme/colors
 - Improved navigation and user experience
 
+<img width="672" alt="Screenshot 2025-04-06 at 19 44 44" src="https://github.com/user-attachments/assets/0b36f5e5-a1c4-4661-a8b8-ad50b78a1ee4" />
+
+
 ### Shared Note Feature
-![Shared Notes Prototype](path-to-shared-notes-prototype.png)
-- Google Docs-style layout with large collaborative text area
+- Layout with large collaborative text area
 - Active user sidebar showing who's currently editing
 - Note title and course information display
 
+<img width="672" alt="Screenshot 2025-04-06 at 19 44 55" src="https://github.com/user-attachments/assets/d6d6ff51-e1e1-48a5-a3b3-0e23950646fa" />
+
+
 ### Scheduling Tool
-![Scheduling Tool Prototype](path-to-scheduling-tool-prototype.png)
 - Card-based interface for study session representation
 - Details including participants, title, time, and topic
-- RSVP functionality with "I'm going" button
+- RSVP functionality
+
+<img width="650" alt="Screenshot 2025-04-06 at 19 45 16" src="https://github.com/user-attachments/assets/b07cef5a-566f-411c-a637-536d4d24508d" />
+ with "I'm going" button
+
 
 ## Technology Stack
 - TypeScript for type-safe code
@@ -110,5 +114,4 @@ Custom channel type with rating system integration, either pulling from Rate My 
 - Supabase for backend and real-time functionality
 
 ## Color Palette
-![Color Palette](path-to-color-palette.png)
-*Description of your color choices and design system*
+*To be Determined*
