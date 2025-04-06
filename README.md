@@ -100,10 +100,9 @@ Custom channel type with rating system integration, either pulling from Rate My 
 ### Scheduling Tool
 - Card-based interface for study session representation
 - Details including participants, title, time, and topic
-- RSVP functionality
+- RSVP functionality with "I'm going" button
 
 <img width="650" alt="Screenshot 2025-04-06 at 19 45 16" src="https://github.com/user-attachments/assets/b07cef5a-566f-411c-a637-536d4d24508d" />
- with "I'm going" button
 
 
 ## Technology Stack
