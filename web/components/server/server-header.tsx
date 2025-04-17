@@ -63,18 +63,22 @@ import { createChannel } from "@/utils/supabase/queries/channel";
 import { useRouter } from "next/router";
 import { User } from "@supabase/supabase-js";
 import { broadcastUserChange } from "@/utils/supabase/realtime/broadcasts";
+import { Note } from "@/utils/supabase/models/note";
+import { createNote } from "@/utils/supabase/queries/note";
 
 type ServerHeaderProps = {
   user: User;
   selectedServer?: z.infer<typeof Server>;
   selectedChannel?: z.infer<typeof Channel>;
-  filterQuery: string;
-  setFilterQuery: (query: string) => void;
+  selectedNote?: z.infer<typeof Note>;
+  filterQuery?: string;
+  setFilterQuery?: (query: string) => void;
 };
 export default function ServerHeader({
   user,
   selectedServer,
   selectedChannel,
+  selectedNote,
   filterQuery,
   setFilterQuery,
 }: ServerHeaderProps) {
@@ -95,7 +99,8 @@ export default function ServerHeader({
   // The input ref points to the hidden HTML file input element that
   // can be "clicked" to open the file picker.
   const fileInputRef = useRef<HTMLInputElement | null>(null);
-
+  const [newNoteDialogOpen, setNewNoteDialogOpen] = useState(false);
+  const [newNoteTitle, setNewNoteTitle] = useState("");
   const isServerAdmin = selectedServer?.server_creator_id === user.id;
   return (
     <header className="bg-sidebar flex flex-row shrink-0 items-center gap-2 border-b z-50 h-14">
@@ -259,6 +264,61 @@ export default function ServerHeader({
               </DialogFooter>
             </DialogContent>
           </Dialog>
+          <Dialog
+            open={newNoteDialogOpen}
+            onOpenChange={(isOpen) => setNewNoteDialogOpen(isOpen)}
+          >
+            <DialogTrigger asChild>
+              <DropdownMenuItem
+                onClick={(e) => {
+                  e.preventDefault();
+                  setNewNoteDialogOpen(true);
+                }}
+              >
+                <Plus />
+                New Note
+              </DropdownMenuItem>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>New Note</DialogTitle>
+              </DialogHeader>
+              <div className="flex flex-col gap-3 py-3">
+                <div className="flex flex-col gap-2">
+                  <Label htmlFor="note-title" className="text-right">
+                    Note Title
+                  </Label>
+                  <Input
+                    id="note-title"
+                    value={newNoteTitle}
+                    onChange={(e) => setNewNoteTitle(e.target.value)}
+                  />
+                </div>
+              </div>
+              <DialogFooter>
+                <Button
+                  disabled={newNoteTitle.length < 1}
+                  type="submit"
+                  onClick={async () => {
+                    if (selectedServer && user?.id) {
+                      await createNote(
+                        supabase,
+                        selectedServer.id,
+                        newNoteTitle,
+                        user.id
+                      );
+                      toast("Note created.");
+                      queryUtils.refetchQueries({ queryKey: ["notes"] });
+                      setNewNoteDialogOpen(false);
+                      setDropdownOpen(false);
+                    }
+                  }}
+                >
+                  Create
+                </Button>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
           <DropdownMenuSeparator />
           {/* Leave Dialog */}
           <AlertDialog
@@ -387,14 +447,17 @@ export default function ServerHeader({
       <div className="flex flex-row grow items-center justify-between h-full border-r p-3">
         <div className="flex flex-row items-center h-full gap-2">
           <Hash className="size-5 text-muted-foreground" />
-          <p className="font-bold pt-1">{selectedChannel?.name ?? ""}</p>
+          <p className="font-bold pt-1">
+            {" "}
+            {selectedChannel?.name ?? selectedNote?.title ?? ""}
+          </p>
         </div>
         <div className="flex flex-row items-center h-full gap-2">
           <div className="relative grow">
             <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
             <Input
               value={filterQuery}
-              onChange={(e) => setFilterQuery(e.target.value)}
+              onChange={(e) => setFilterQuery?.(e.target.value)}
               placeholder="Search channel..."
               className="h-9 pl-8 bg-background"
             />

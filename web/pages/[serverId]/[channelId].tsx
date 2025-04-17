@@ -69,6 +69,7 @@ import {
   addReactionToCacheFn,
   removeReactionFromCacheFn,
 } from "@/utils/supabase/cache/reaction-cache";
+import { getNotes } from "@/utils/supabase/queries/note";
 
 export type ChannelPageProps = { user: User };
 export default function ChannelPage({ user }: ChannelPageProps) {
@@ -757,6 +758,11 @@ export default function ChannelPage({ user }: ChannelPageProps) {
       });
     }
   };
+  const { data: notes } = useQuery({
+    queryKey: ["notes", serverId],
+    queryFn: () => getNotes(supabase, serverId as string),
+    enabled: !!serverId,
+  });
 
   return (
     <div className="flex flex-col w-full h-screen max-h-screen overflow-hidden">
@@ -772,6 +778,7 @@ export default function ChannelPage({ user }: ChannelPageProps) {
         <ServerChannelSidebar
           user={user}
           channels={channels}
+          notes={notes}
           selectedChannelId={!!channelId ? (channelId as string) : undefined}
         />
         <div className="flex flex-col grow max-h-[calc(100vh-56px)]">

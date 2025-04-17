@@ -22,17 +22,23 @@ import { Separator } from "../ui/separator";
 import ServerChannelSidebarItem from "./server-channel-sidebar-item";
 import { Fragment } from "react";
 import { User } from "@supabase/supabase-js";
+import { Note } from "@/utils/supabase/models/note";
+import ServerNoteSidebarItem from "./server-note-sidebar-item";
 
 type ServerChannelSidebarProps = {
   user: User;
   channels?: z.infer<typeof Channel>[];
+  notes?: z.infer<typeof Note>[];
   selectedChannelId?: string;
+  selectedNoteId?: string;
 } & React.ComponentProps<typeof Sidebar>;
 
 export function ServerChannelSidebar({
   user,
   channels,
   selectedChannelId,
+  notes,
+  selectedNoteId,
   ...props
 }: ServerChannelSidebarProps) {
   return (
@@ -43,6 +49,7 @@ export function ServerChannelSidebar({
     >
       <ScrollArea className="h-[calc(100vh-120px)]">
         <SidebarContent>
+          {/* ---------------- TEXT CHANNELS ---------------- */}
           <SidebarGroup className="px-0">
             <SidebarGroupLabel className="font-semibold">
               TEXT CHANNELS
@@ -59,8 +66,26 @@ export function ServerChannelSidebar({
               ))}
             </SidebarGroupContent>
           </SidebarGroup>
+
+          {/* ---------------- NOTES SECTION ---------------- */}
+          <SidebarGroup className="px-0 mt-6">
+            <SidebarGroupLabel className="font-semibold">
+              NOTES
+            </SidebarGroupLabel>
+            <SidebarGroupContent>
+              {notes?.map((note) => (
+                <Fragment key={note.id}>
+                  <ServerNoteSidebarItem
+                    note={note}
+                    selectedNoteId={selectedNoteId}
+                  />
+                </Fragment>
+              ))}
+            </SidebarGroupContent>
+          </SidebarGroup>
         </SidebarContent>
       </ScrollArea>
+
       <Separator />
       <SidebarFooter className="bottom-0">
         <NavUser user={user} />
