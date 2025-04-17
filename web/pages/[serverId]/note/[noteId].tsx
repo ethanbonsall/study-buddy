@@ -1,17 +1,3 @@
-/**
- * This page is the main chat page for a specific channel within a server. It displays
- * all messages in the channel and allows the user to send messages, reactions, and
- * attachments, as well as see these update in real time.
- *
- * The page contains the server channel sidebar and the server user sidebar.
- *
- * The page is loaded with two query parameters: `serverId` and `channelId`, which correspond
- * to the server and channel that the user is currently viewing.
- *
- * @author Ajay Gandecha <ajay@cs.unc.edu>
- * @author Jade Keegan <jade@cs.unc.edu>
- */
-// Vercel
 import { ServerChannelSidebar } from "@/components/server/server-channel-sidebar";
 import ServerHeader from "@/components/server/server-header";
 import { ServerUserSidebar } from "@/components/server/server-user-sidebar";
@@ -21,7 +7,6 @@ import { createSupabaseServerClient } from "@/utils/supabase/clients/server-prop
 import { getServer, getServerMembers } from "@/utils/supabase/queries/server";
 import { RealtimeChannel, User } from "@supabase/supabase-js";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Upload } from "lucide-react";
 import { GetServerSidePropsContext } from "next";
 import { useRouter } from "next/router";
 import { useEffect, useRef, useState } from "react";
@@ -38,7 +23,6 @@ export default function NotePage({ user }: NotePageProps) {
   const { serverId, noteId } = router.query;
   const editorRef = useRef<HTMLDivElement | null>(null);
 
-  // Get the selected note (instead of paginated messages)
   const { data: note } = useQuery({
     queryKey: ["note", noteId],
     queryFn: async () => {
@@ -81,7 +65,7 @@ export default function NotePage({ user }: NotePageProps) {
     if (note?.content) {
       setNoteContent(note.content);
     } else {
-      setNoteContent(""); // clear when switching to a blank/new note
+      setNoteContent("");
     }
   }, [noteId, note]);
 
@@ -192,8 +176,6 @@ export default function NotePage({ user }: NotePageProps) {
     };
   }, [supabase, user.id]);
 
-  // Store all of the users who are currently "typing" in the channel. Here, we just
-  // store user IDs. This is used to display a message to the user that someone is typing.
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [typingUsers, setTypingUsers] = useState<string[]>([]);
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -250,7 +232,6 @@ export default function NotePage({ user }: NotePageProps) {
       const userChangeChannel = supabase.channel("user-change");
 
       userChangeChannel.on("broadcast", { event: "userStatusChange" }, () => {
-        // Refetch members and the note itself to reflect any changes (like name/avatar).
         queryUtils.refetchQueries({ queryKey: ["members", serverId] });
         queryUtils.refetchQueries({ queryKey: ["note", noteId] });
       });
@@ -268,11 +249,6 @@ export default function NotePage({ user }: NotePageProps) {
     };
   }, [serverId, noteId, supabase, queryUtils]);
 
-  // Create states to handle selecting and uploading files.
-  // The input ref points to the hidden HTML file input element that
-  // can be "clicked" to open the file picker.
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
-  // The selected file is the file that the user has selected to upload.
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
 
@@ -290,7 +266,6 @@ export default function NotePage({ user }: NotePageProps) {
   });
 
   function getFontSizeValue(value: string) {
-    // execCommand fontSize expects a value 1–7
     switch (value) {
       case "3":
         return "3"; // Normal
@@ -358,8 +333,6 @@ export default function NotePage({ user }: NotePageProps) {
               <option value="5">Larger</option>
             </select>
           </div>
-
-          {/* Rich Text Area */}
           <div className="flex flex-col grow h-full p-2 overflow-y-auto">
             <div
               contentEditable
@@ -368,26 +341,7 @@ export default function NotePage({ user }: NotePageProps) {
               className="w-full h-full grow bg-sidebar outline-none p-2 rounded text-foreground"
             />
           </div>
-
-          {/* Optional file upload section — you had this floating here, so I wrapped it correctly */}
-          {selectedFile && (
-            <div className="flex flex-row w-full gap-3 px-6 py-3 border-t">
-              <Button
-                variant="secondary"
-                size="icon"
-                disabled={!!selectedFile}
-                onClick={() => {
-                  if (fileInputRef && fileInputRef.current) {
-                    fileInputRef.current.click();
-                  }
-                }}
-              >
-                <Upload />
-              </Button>
-            </div>
-          )}
         </div>
-
         {/* User sidebar */}
         <ServerUserSidebar
           server={server ?? undefined}
