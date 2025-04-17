@@ -1,10 +1,3 @@
-/**
- * Single item in the server note sidebar.
- *
- * @author Ajay Gandecha <ajay@cs.unc.edu>
- * @author Jade Keegan <jade@cs.unc.edu>
- */
-
 import { cn } from "@/lib/utils";
 import { useRouter } from "next/router";
 import { z } from "zod";

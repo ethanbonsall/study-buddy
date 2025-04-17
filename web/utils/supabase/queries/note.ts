@@ -1,14 +1,7 @@
-/**
- * This file contains queries for interacting with the note table in the database.
- *
- * @author Ajay Gandecha <yourname@unc.edu>
- */
-
 import { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
-import { Note } from "../models/note"; // Adjusted the path to match the correct location of the note.ts file
+import { Note } from "../models/note";
 
-// Get all notes for a server
 export const getNotes = async (
   supabase: SupabaseClient,
   serverId: string
@@ -26,7 +19,6 @@ export const getNotes = async (
   return Note.array().parse(notes);
 };
 
-// Create a new note for a server
 export const createNote = async (
   supabase: SupabaseClient,
   serverId: string,
@@ -45,7 +37,6 @@ export const createNote = async (
   }
 };
 
-// Update note content or metadata
 export const editNote = async (
   supabase: SupabaseClient,
   note: Partial<z.infer<typeof Note>> & { id: string }
@@ -57,7 +48,6 @@ export const editNote = async (
   }
 };
 
-// Delete a note
 export const deleteNote = async (
   supabase: SupabaseClient,
   noteId: string
