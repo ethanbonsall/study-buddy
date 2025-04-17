@@ -1,0 +1,103 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { createSupabaseComponentClient } from "@/utils/supabase/clients/component";
+
+interface Course {
+  id: string;
+  title: string;
+}
+
+interface Props {
+  userId: string | null;
+  onCreate?: () => void;
+}
+
+export default function CreateSessionForm({ userId, onCreate }: Props) {
+  const supabase = createSupabaseComponentClient();
+
+  const [title, setTitle] = useState("");
+  const [courses, setCourses] = useState<Course[]>([]);
+  const [selectedCourseId, setSelectedCourseId] = useState("");
+  const [time, setTime] = useState("");
+
+  useEffect(() => {
+    const fetchCourses = async () => {
+      const { data } = await supabase.from("course").select("*");
+      if (data) setCourses(data);
+    };
+    fetchCourses();
+  }, []);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!userId || !selectedCourseId || !time) return;
+
+    const { error } = await supabase.from("session").insert({
+      title,
+      course_id: selectedCourseId,
+      time: new Date(time).toISOString(),
+      owner: userId,
+    });
+
+    if (error) {
+      console.error("Supabase insert failed:", error.message);
+    } else {
+      if (onCreate) onCreate();
+      setTitle("");
+      setTime("");
+      setSelectedCourseId("");
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-4">
+      <div>
+        <label className="block text-sm font-medium mb-1">Study Title</label>
+        <input
+          className="border px-3 py-2 w-full rounded"
+          placeholder="Study Title"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          required
+        />
+      </div>
+
+      <div>
+        <label className="block text-sm font-medium mb-1">Course</label>
+        <select
+          className="border px-3 py-2 w-full rounded"
+          value={selectedCourseId}
+          onChange={(e) => setSelectedCourseId(e.target.value)}
+          required
+        >
+          <option value="">Select a course</option>
+          {courses.map((course) => (
+            <option key={course.id} value={course.id}>
+              {course.title}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <input
+  type="datetime-local"
+  value={time}
+  onChange={(e) => setTime(e.target.value)}
+  required
+  className="border px-3 py-2 w-full rounded"
+  style={{
+    colorScheme: "light",
+  }}
+/>
+
+
+      <button
+        type="submit"
+        className="bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700"
+      >
+        Create Session
+      </button>
+    </form>
+  );
+}

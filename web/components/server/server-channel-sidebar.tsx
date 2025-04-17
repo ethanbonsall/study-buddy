@@ -24,6 +24,8 @@ import { Fragment } from "react";
 import { User } from "@supabase/supabase-js";
 import { Note } from "@/utils/supabase/models/note";
 import ServerNoteSidebarItem from "./server-note-sidebar-item";
+import ServerSessionsSidebarItem from "./server-sessions-sidebar-item";
+
 
 type ServerChannelSidebarProps = {
   user: User;
@@ -83,6 +85,15 @@ export function ServerChannelSidebar({
               ))}
             </SidebarGroupContent>
           </SidebarGroup>
+
+          {/* ---------------- STUDY TOOLS SECTION ---------------- */}
+          <SidebarGroup className="px-0 mt-6">
+                  <SidebarGroupLabel className="font-semibold">STUDY TOOLS</SidebarGroupLabel>
+                      <SidebarGroupContent>
+                     <ServerSessionsSidebarItem selected={true} />
+                        </SidebarGroupContent>
+                    </SidebarGroup>
+
         </SidebarContent>
       </ScrollArea>
 
