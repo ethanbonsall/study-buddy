@@ -383,50 +383,69 @@ export default function ChannelPage({ user }: ChannelPageProps) {
   //
   // Remember that since we are working with live subscriptions, cleanup inside of `useEffect` is
   // a necessity.
+  const alreadySubscribed = useRef(false);
+  const presenceSubscriptionRef = useRef<RealtimeChannel | null>(null);
+
   useEffect(() => {
-    let presenceSubscription: RealtimeChannel | null = null;
+    if (!supabase || !user?.id || !serverId) return;
+    if (alreadySubscribed.current) return;
 
-    const setupSubscription = async () => {
-      presenceSubscription = supabase.channel("presence", {
-        config: { presence: { key: user.id } },
+    alreadySubscribed.current = true;
+
+    console.log("Setting up presence subscription with user ID:", user.id);
+    const channelName = `presence-${serverId}`;
+
+    const presenceSubscription = supabase.channel(channelName, {
+      config: { presence: { key: user.id } },
+    });
+
+    presenceSubscription
+      .on("presence", { event: "sync" }, () => {
+        const state = presenceSubscription!.presenceState();
+        console.log("Sync presence state:", state);
+        setOnlineUsers(Object.keys(state));
+      })
+      .on("presence", { event: "join" }, ({ key }) => {
+        console.log("User joined:", key);
+        onUserJoin([key]);
+      })
+      .on("presence", { event: "leave" }, ({ key }) => {
+        console.log("User left:", key);
+        onUserLeave([key]);
       });
 
-      presenceSubscription
-        .on("presence", { event: "sync" }, () => {
-          const state = presenceSubscription!.presenceState();
-          console.log("Sync presence state:", state);
-          const users = Object.keys(state);
-          setOnlineUsers(users);
-        })
-        .on("presence", { event: "join" }, ({ key }) => {
-          console.log("User joined:", key);
-          onUserJoin([key]);
-        })
-        .on("presence", { event: "leave" }, ({ key }) => {
-          console.log("User left:", key);
-          onUserLeave([key]);
+    presenceSubscription.subscribe((status) => {
+      console.log("Subscription status:", status);
+
+      if (status === "SUBSCRIBED") {
+        console.log("Presence subscription successful.");
+        presenceSubscription!.track({
+          user_id: user.id,
+          online_at: new Date().toISOString(),
         });
+      }
 
-      const {} = await presenceSubscription.subscribe((status) => {
-        if (status === "SUBSCRIBED") {
-          console.log("Presence subscription successful.");
-          presenceSubscription!.track({
-            user_id: user.id,
-            online_at: new Date().toISOString(),
-          });
-        }
-      });
-    };
+      if (status === "CLOSED") {
+        console.warn("Presence subscription closed.");
+      }
 
-    setupSubscription();
+      if (status === "TIMED_OUT") {
+        console.warn("Presence subscription timed out.");
+      }
+    });
+
+    presenceSubscriptionRef.current = presenceSubscription;
 
     return () => {
-      if (presenceSubscription) {
-        supabase.removeChannel(presenceSubscription);
-        console.log("Unsubscribed from presence channel.");
+      console.log("Unsubscribing from presence channel.");
+      alreadySubscribed.current = false;
+
+      if (presenceSubscriptionRef.current) {
+        supabase.removeChannel(presenceSubscriptionRef.current);
+        presenceSubscriptionRef.current = null;
       }
     };
-  }, [supabase, user.id]);
+  }, [supabase, user?.id, serverId]);
 
   // Store all of the users who are currently "typing" in the channel. Here, we just
   // store user IDs. This is used to display a message to the user that someone is typing.
