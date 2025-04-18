@@ -70,7 +70,9 @@ export function AppSidebar({ ...props }: AppSidebarProps) {
   });
 
   const selectedServerId =
-    pathname.split("/").length > 1 ? pathname.split("/")[1] : "";
+    typeof pathname === "string" && pathname.split("/").length > 1
+      ? pathname.split("/")[1]
+      : "";
 
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [joinServerDialogOpen, setJoinServerDialogOpen] = useState(false);
