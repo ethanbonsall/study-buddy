@@ -1,6 +1,12 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import {
+  useState,
+  useEffect,
+  useRef,
+  useCallback,
+  useLayoutEffect,
+} from "react";
 import { useRouter } from "next/router";
 import type { GetServerSidePropsContext } from "next";
 import { useQuery } from "@tanstack/react-query";
@@ -12,18 +18,21 @@ import {
 } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import debounce from "lodash.debounce";
-
 import { createSupabaseComponentClient } from "@/utils/supabase/clients/component";
 import { createSupabaseServerClient } from "@/utils/supabase/clients/server-props";
 import { getServer, getServerMembers } from "@/utils/supabase/queries/server";
 import { getNotes } from "@/utils/supabase/queries/note";
 import { getChannels } from "@/utils/supabase/queries/channel";
-
 import ServerHeader from "@/components/server/server-header";
 import { ServerUserSidebar } from "@/components/server/server-user-sidebar";
 import { ServerChannelSidebar } from "@/components/server/server-channel-sidebar";
 import { Button } from "@/components/ui/button";
+import Underline from "@tiptap/extension-underline";
+import TextAlign from "@tiptap/extension-text-align";
+import TextStyle from "@tiptap/extension-text-style";
+import FontSize from "tiptap-extension-font-size";
 import { Bold, Italic } from "lucide-react";
+import clsx from "clsx";
 
 export type NotePageProps = { user: User };
 
@@ -34,7 +43,7 @@ export default function NotePage({ user }: NotePageProps) {
     serverId: string;
     noteId: string;
   };
-
+  const lastRemoteJSON = useRef<any>(null);
   const [onlineUsers, setOnlineUsers] = useState<string[]>([]);
   const presenceRef = useRef<RealtimeChannel | null>(null);
   const hasSubscribedPresence = useRef(false);
@@ -93,13 +102,24 @@ export default function NotePage({ user }: NotePageProps) {
       });
   }, [supabase, noteId]);
 
-  const editor = useEditor({
-    extensions: [StarterKit],
-    content: content ?? "",
-    onUpdate: ({ editor }) => {
+  const debouncedOnUpdate = useRef(
+    debounce(({ editor }: { editor: TiptapEditor }) => {
       const json = editor.getJSON();
       handleLocalChange(json);
-    },
+      handleUserTyping();
+    }, 500)
+  ).current;
+
+  const editor = useEditor({
+    extensions: [
+      StarterKit,
+      Underline,
+      TextAlign.configure({ types: ["heading", "paragraph"] }),
+      TextStyle,
+      FontSize,
+    ],
+    content: content ?? "",
+    onUpdate: debouncedOnUpdate,
   });
   const editorRef = useRef<TiptapEditor | null>(null);
   useEffect(() => {
@@ -110,7 +130,7 @@ export default function NotePage({ user }: NotePageProps) {
   useEffect(() => {
     if (editor && content != null) {
       isApplyingRemote.current = true;
-      editor.commands.setContent(content);
+      editor.commands.insertContent(content);
     }
   }, [editor, content]);
 
@@ -127,7 +147,7 @@ export default function NotePage({ user }: NotePageProps) {
     if (!editorRef.current) return;
     isApplyingRemote.current = true;
     setContent(remoteContent);
-    editorRef.current.commands.setContent(remoteContent);
+    editorRef.current.commands.insertContent(remoteContent);
   }, []);
 
   useEffect(() => {
@@ -173,6 +193,33 @@ export default function NotePage({ user }: NotePageProps) {
 
   const debouncedSaveRef = useRef(debounce(saveContent, 200));
 
+  const isTyping = useRef(false);
+
+  const typingTimeout = useRef<number | null>(null);
+  const bufferedRemote = useRef<any>(null);
+
+  const applyRemoteUpdate = useCallback((remoteContent: any) => {
+    if (!editorRef.current) return;
+    isApplyingRemote.current = true;
+    setContent(remoteContent);
+    editorRef.current.commands.insertContent(remoteContent);
+  }, []);
+
+  function handleUserTyping() {
+    isTyping.current = true;
+    if (typingTimeout.current !== null) {
+      clearTimeout(typingTimeout.current);
+    }
+    typingTimeout.current = window.setTimeout(() => {
+      isTyping.current = false;
+
+      if (bufferedRemote.current) {
+        applyRemoteUpdate(bufferedRemote.current);
+        bufferedRemote.current = null;
+      }
+    }, 500);
+  }
+
   useEffect(() => {
     debouncedSaveRef.current = debounce(saveContent, 200);
     return () => {
@@ -214,6 +261,48 @@ export default function NotePage({ user }: NotePageProps) {
     queryFn: () => getChannels(supabase, serverId),
     enabled: !!serverId,
   });
+  useLayoutEffect(() => {
+    if (!editor || content == null) return;
+
+    const { from, to } = editor.state.selection;
+
+    editor.commands.setContent(content, false);
+
+    editor.commands.setTextSelection({ from, to });
+  }, [editor, content]);
+
+  function FontSizeDropdown({ editor }: { editor: TiptapEditor | null }) {
+    const sizes = Array.from({ length: 48 - 8 + 1 }, (_, i) => 8 + i);
+
+    const currentSize =
+      editor?.getAttributes("textStyle").fontSize?.replace(/px$/, "") || "16";
+    return (
+      <select
+        className="bg-transparent border-none focus:outline-none text-sm"
+        value={currentSize}
+        onChange={(e) => {
+          editor?.chain().focus().setFontSize(`${e.target.value}px`).run();
+        }}
+      >
+        {sizes.map((size) => (
+          <option key={size} value={size}>
+            {size}px
+          </option>
+        ))}
+      </select>
+    );
+  }
+  useEffect(() => {
+    if (!editor || content == null) return;
+
+    if (lastRemoteJSON.current === content) return;
+
+    lastRemoteJSON.current = content;
+
+    const { from, to } = editor.state.selection;
+    editor.commands.setContent(content, false);
+    editor.commands.setTextSelection({ from, to });
+  }, [editor, content]);
 
   return (
     <div className="flex flex-col w-full h-screen">
@@ -242,6 +331,11 @@ export default function NotePage({ user }: NotePageProps) {
               variant="ghost"
               size="icon"
               onClick={() => editor?.chain().focus().toggleBold().run()}
+              className={clsx(
+                "px-2 py-1 rounded transition-colors",
+                "hover:bg-gray-500 active:bg-gray-700",
+                { "bg-indigo-300 text-black": editor?.isActive("bold") }
+              )}
             >
               <Bold size={18} />
             </Button>
@@ -249,23 +343,80 @@ export default function NotePage({ user }: NotePageProps) {
               variant="ghost"
               size="icon"
               onClick={() => editor?.chain().focus().toggleItalic().run()}
+              className={clsx(
+                "px-2 py-1 rounded transition-colors",
+                "hover:bg-gray-500 active:bg-gray-700",
+                { "bg-indigo-300 text-black": editor?.isActive("italic") }
+              )}
             >
               <Italic size={18} />
             </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => editor?.chain().focus().toggleUnderline().run()}
+              className={clsx(
+                "px-2 py-1 rounded transition-colors",
+                "hover:bg-gray-500 active:bg-gray-700",
+                { "bg-indigo-300 text-black": editor?.isActive("underline") }
+              )}
+            >
+              U
+            </Button>
+            <FontSizeDropdown editor={editor} />
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => editor?.chain().focus().setTextAlign("left").run()}
+              className={clsx(
+                "px-2 py-1 rounded transition-colors",
+                "hover:bg-gray-500 active:bg-gray-700",
+                {
+                  "bg-indigo-300 text-black": editor?.isActive({
+                    textAlign: "left",
+                  }),
+                }
+              )}
+            >
+              Left
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() =>
+                editor?.chain().focus().setTextAlign("center").run()
+              }
+              className={clsx(
+                "px-2 py-1 rounded transition-colors w-auto",
+                "hover:bg-gray-500 active:bg-gray-700",
+                {
+                  "bg-indigo-300 text-black": editor?.isActive({
+                    textAlign: "center",
+                  }),
+                }
+              )}
+            >
+              Center
+            </Button>
           </div>
 
-          <div className="flex flex-col flex-1 p-4 bg-black rounded shadow overflow-auto min-h-0">
+          <div className="flex flex-col flex-1 p-4 bg-black rounded shadow overflow-wrap min-h-0">
             {editor ? (
               <EditorContent
                 editor={editor}
-                className="flex-1 overflow-auto focus:outline-none outline-none ring-0"
+                onClick={(e) => {
+                  const el = e.target as HTMLElement;
+                  if (!el.closest(".ProseMirror")) {
+                    editor?.chain().focus("end").run();
+                  }
+                }}
+                className="flex-1 h-full focus:outline-none focus:ring-0"
               />
             ) : (
               <div className="text-muted">Loading editor...</div>
             )}
           </div>
         </div>
-
         <ServerUserSidebar
           server={server ?? undefined}
           serverMembers={members ?? []}

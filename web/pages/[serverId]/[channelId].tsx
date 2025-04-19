@@ -778,7 +778,7 @@ export default function ChannelPage({ user }: ChannelPageProps) {
     }
   };
   const { data: notes } = useQuery({
-    queryKey: ["notes", serverId],
+    queryKey: ["note", serverId],
     queryFn: () => getNotes(supabase, serverId as string),
     enabled: !!serverId,
   });

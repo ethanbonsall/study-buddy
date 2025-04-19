@@ -104,7 +104,7 @@ export default function NoteOptions({ hovering, note }: NoteOptionsProps) {
                 onClick={async () => {
                   await editNote(supabase, { id: note.id, title: renameText });
                   toast("Note renamed.");
-                  queryUtils.refetchQueries({ queryKey: ["notes"] });
+                  queryUtils.refetchQueries({ queryKey: ["note"] });
                   setRenameDialogOpen(false);
                 }}
               >
@@ -148,7 +148,7 @@ export default function NoteOptions({ hovering, note }: NoteOptionsProps) {
                 onClick={async () => {
                   await deleteNote(supabase, note.id);
                   toast("Note deleted.");
-                  queryUtils.refetchQueries({ queryKey: ["notes"] });
+                  queryUtils.refetchQueries({ queryKey: ["note"] });
                   setDeleteAlertOpen(false);
                 }}
               >

@@ -308,7 +308,7 @@ export default function ServerHeader({
                         user.id
                       );
                       toast("Note created.");
-                      queryUtils.refetchQueries({ queryKey: ["notes"] });
+                      queryUtils.refetchQueries({ queryKey: ["note"] });
                       setNewNoteDialogOpen(false);
                       setDropdownOpen(false);
                     }
