@@ -5,7 +5,6 @@
  * @author Ajay Gandecha <ajay@cs.unc.edu>
  * @author Jade Keegan <jade@cs.unc.edu>
  */
-
 import {
   Sidebar,
   SidebarContent,
@@ -25,7 +24,7 @@ import { User } from "@supabase/supabase-js";
 import { Note } from "@/utils/supabase/models/note";
 import ServerNoteSidebarItem from "./server-note-sidebar-item";
 import ServerSessionsSidebarItem from "./server-sessions-sidebar-item";
-
+import ServerPomodoroSidebarItem from "./server-pomodoro-sidebar-item";
 
 type ServerChannelSidebarProps = {
   user: User;
@@ -88,15 +87,14 @@ export function ServerChannelSidebar({
 
           {/* ---------------- STUDY TOOLS SECTION ---------------- */}
           <SidebarGroup className="px-0 mt-6">
-                  <SidebarGroupLabel className="font-semibold">STUDY TOOLS</SidebarGroupLabel>
-                      <SidebarGroupContent>
-                     <ServerSessionsSidebarItem selected={true} />
-                        </SidebarGroupContent>
-                    </SidebarGroup>
-
+            <SidebarGroupLabel className="font-semibold">STUDY TOOLS</SidebarGroupLabel>
+            <SidebarGroupContent>
+              <ServerSessionsSidebarItem />
+              <ServerPomodoroSidebarItem />
+            </SidebarGroupContent>
+          </SidebarGroup>
         </SidebarContent>
       </ScrollArea>
-
       <Separator />
       <SidebarFooter className="bottom-0">
         <NavUser user={user} />
