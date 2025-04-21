@@ -1,67 +1,118 @@
-# Design Document
+# StudyHub
+> Developed by Team 23 (Arty, Ethan, Harrison, Daniel) for COMP 426: Modern Web Programming at UNC-Chapel Hill.
+![TypeScript](https://img.shields.io/badge/-TypeScript-05122A?style=flat&logo=typescript)
+![Next.js](https://img.shields.io/badge/-Next.js-05122A?style=flat&logo=nextdotjs)
+![Shadcn/ui](https://img.shields.io/badge/-Shadcn_UI-05122A?style=flat&logo=shadcnui)
+![Tailwind](https://img.shields.io/badge/-Tailwind-05122A?style=flat&logo=tailwindcss)
+![Supabase](https://img.shields.io/badge/-Supabase-05122A?style=flat&logo=supabase)
 
-> Written by: <YOUR NAMES> for COMP 426: Modern Web Programming at UNC-Chapel Hill.
 
-## Feature Plan
+StudyHub is a collaborative platform designed to help students connect, study together, and share resources. Our app creates dedicated spaces for course-specific study groups, real-time collaboration tools, and scheduling features to make studying with peers more effective and accessible.
 
-*Replace this with your feature plan. Write a bit more detail under each heading from before (description, user, purpose). Also, add a fourth section to each with some technical notes on how you may implement each feature and any other backend or frontend notes you may need.*
+## Features
 
-### Feature 1: ___
+### 1. Study Group Creation and Management
+**Description**  
+Create and join servers based on topics, goals, and classes. Each server contains customizable channels for different types of discussions and collaboration.
 
-**Description:**
+**User**  
+All users of the app would use this feature.
 
-**User(s):**
+**Purpose**  
+Provide an area for people to communicate in real time about educational needs.
 
-**Purpose:**
+**Technical**  
+Built on existing server structure with added search functionality using query filters and Supabase backend integration.
 
-**Technical Notes:**
+### 2. Collaborative Study Tools
+**Description**  
+Access different channel types including real-time shared notes (similar to Google Docs) and interactive flashcards that can be flipped, cycled through, and edited collaboratively.
 
-### Feature 2: ___
+**User**  
+Classmates who need to study and learn together.
 
-**Description:**
+**Purpose**  
+Provide a space for classmates to share educational resources efficiently.
 
-**User(s):**
+**Technical**  
+Multiple channel types with customized interfaces including text areas for document collaboration and card components with flip and navigation functionality.
 
-**Purpose:**
+### 3. Virtual Study Rooms
+**Description**  
+Join dedicated study channels that show who's currently studying and offer voice chat capabilities.
 
-**Technical Notes:**
+**User**  
+Students who want to study with others remotely.
 
-### Feature 3: ___
+**Purpose**  
+Create distraction-free spaces where everyone can focus on studying together.
 
-**Description:**
+**Technical**  
+WebRTC integration with Supabase realtime for voice communication capabilities.
 
-**User(s):**
+### 4. Study Session Scheduler
+**Description**  
+View and share availability on a shared calendar, invite classmates to study sessions, and coordinate meeting times.
 
-**Purpose:**
+**User**  
+Students with busy schedules who need to plan specific study times.
 
-**Technical Notes:**
+**Purpose**  
+Facilitate coordination for group study sessions.
 
-### Feature 4: ___
+**Technical**  
+Custom calendar interface with time selection sliders, toast notifications for invites, and profile pages displaying user availability.
 
-**Description:**
+### 5. Professor and Class Information
+**Description**  
+Access dedicated pages for classes with professor reviews and course descriptions.
 
-**User(s):**
+**User**  
+Students researching professors and courses.
 
-**Purpose:**
+**Purpose**  
+Help students make informed decisions about classes and instructors.
 
-**Technical Notes:**
+**Technical**  
+Custom channel type with rating system integration, either pulling from Rate My Professor or implementing an internal 5-star rating system stored in Supabase.
 
-### Feature 5: ___
-
-**Description:**
-
-**User(s):**
-
-**Purpose:**
-
-**Technical Notes:**
-
-*Feel free to add more here if needed.*
-
-## Backend Database Schema
-
-*Replace this with a photo or PDF link of your backend database schema. Please add a short description for important design considerations.
+## Database Schema
+<img width="572" alt="Screenshot 2025-04-06 at 19 37 51" src="https://github.com/user-attachments/assets/ef8f4158-6ff1-446b-a3fa-1b59ebd938f0" />
 
 ## High-Fidelity Prototype
 
-*Replace this with an embedded Figma project here.*
+
+### Study Channels
+- Enhanced version of existing channel structure with updated theme/colors
+- Improved navigation and user experience
+
+<img width="672" alt="Screenshot 2025-04-06 at 19 44 44" src="https://github.com/user-attachments/assets/0b36f5e5-a1c4-4661-a8b8-ad50b78a1ee4" />
+
+
+### Shared Note Feature
+- Layout with large collaborative text area
+- Active user sidebar showing who's currently editing
+- Note title and course information display
+
+<img width="672" alt="Screenshot 2025-04-06 at 19 44 55" src="https://github.com/user-attachments/assets/d6d6ff51-e1e1-48a5-a3b3-0e23950646fa" />
+
+
+### Scheduling Tool
+- Card-based interface for study session representation
+- Details including participants, title, time, and topic
+- RSVP functionality with "I'm going" button
+
+<img width="650" alt="Screenshot 2025-04-06 at 19 45 16" src="https://github.com/user-attachments/assets/b07cef5a-566f-411c-a637-536d4d24508d" />
+
+We're using the Shadcn/UI Figma Template for our design:
+[Figma Template](https://www.figma.com/design/awYWfyJXGvLhFMgjS7YQmC/OpenSource-shadcn%2Fui---kit-for-Figma-(Community)?node-id=170-2485&p=f&t=npvNdVJnDFZZ8yws-0)
+
+## Technology Stack
+- TypeScript for type-safe code
+- Next.js for React framework
+- Shadcn/UI for component design
+- Tailwind CSS for styling
+- Supabase for backend and real-time functionality
+
+## Color Palette
+*To be Determined*
