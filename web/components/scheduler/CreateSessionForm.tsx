@@ -15,7 +15,6 @@ interface Props {
 
 export default function CreateSessionForm({ userId, onCreate }: Props) {
   const supabase = createSupabaseComponentClient();
-
   const [title, setTitle] = useState("");
   const [courses, setCourses] = useState<Course[]>([]);
   const [selectedCourseId, setSelectedCourseId] = useState("");
@@ -26,20 +25,21 @@ export default function CreateSessionForm({ userId, onCreate }: Props) {
       const { data } = await supabase.from("course").select("*");
       if (data) setCourses(data);
     };
+    
     fetchCourses();
-  }, []);
+  }, [supabase]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!userId || !selectedCourseId || !time) return;
-
+    
     const { error } = await supabase.from("session").insert({
       title,
       course_id: selectedCourseId,
       time: new Date(time).toISOString(),
       owner: userId,
     });
-
+    
     if (error) {
       console.error("Supabase insert failed:", error.message);
     } else {
@@ -62,7 +62,6 @@ export default function CreateSessionForm({ userId, onCreate }: Props) {
           required
         />
       </div>
-
       <div>
         <label className="block text-sm font-medium mb-1">Course</label>
         <select
@@ -79,19 +78,16 @@ export default function CreateSessionForm({ userId, onCreate }: Props) {
           ))}
         </select>
       </div>
-
       <input
-  type="datetime-local"
-  value={time}
-  onChange={(e) => setTime(e.target.value)}
-  required
-  className="border px-3 py-2 w-full rounded"
-  style={{
-    colorScheme: "light",
-  }}
-/>
-
-
+        type="datetime-local"
+        value={time}
+        onChange={(e) => setTime(e.target.value)}
+        required
+        className="border px-3 py-2 w-full rounded"
+        style={{
+          colorScheme: "light",
+        }}
+      />
       <button
         type="submit"
         className="bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700"

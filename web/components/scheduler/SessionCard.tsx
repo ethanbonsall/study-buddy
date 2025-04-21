@@ -1,9 +1,10 @@
 "use client";
 
 import { CalendarDays, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { createSupabaseComponentClient } from "@/utils/supabase/clients/component";
 import type { StudySession } from "@/utils/supabase/models/session";
+import Image from "next/image";
 
 interface Props {
   session: StudySession;
@@ -23,7 +24,7 @@ export default function SessionCard({ session, userId, onDelete }: Props) {
   const [rsvps, setRsvps] = useState<RSVP[]>([]);
   const [isGoing, setIsGoing] = useState(false);
 
-  const fetchRsvps = async () => {
+  const fetchRsvps = useCallback(async () => {
     const { data } = await supabase
       .from("session_connection")
       .select("user_id, profile:profile(avatar_url)")
@@ -42,7 +43,7 @@ export default function SessionCard({ session, userId, onDelete }: Props) {
         setIsGoing(false);
       }
     }
-  };
+  }, [supabase, session.id, userId]);
 
   const handleRSVP = async () => {
     if (!userId) return;
@@ -93,7 +94,7 @@ export default function SessionCard({ session, userId, onDelete }: Props) {
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [session.id, userId]);
+  }, [session.id, userId, fetchRsvps, supabase]);
 
   const handleDelete = async () => {
     await supabase.from("session_connection").delete().eq("session_id", session.id);
@@ -131,11 +132,13 @@ export default function SessionCard({ session, userId, onDelete }: Props) {
         <p className="text-sm font-medium mb-1">People Going</p>
         <div className="flex items-center gap-2 flex-wrap">
           {rsvps.map((rsvp) => (
-            <img
+            <Image
               key={rsvp.user_id}
               src={rsvp.profile.avatar_url}
               alt="User avatar"
-              className="w-8 h-8 rounded-full border-2 border-white"
+              width={32}
+              height={32}
+              className="rounded-full border-2 border-white"
             />
           ))}
         </div>
