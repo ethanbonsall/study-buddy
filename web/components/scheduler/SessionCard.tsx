@@ -23,6 +23,7 @@ export default function SessionCard({ session, userId, onDelete }: Props) {
   const supabase = createSupabaseComponentClient();
   const [rsvps, setRsvps] = useState<RSVP[]>([]);
   const [isGoing, setIsGoing] = useState(false);
+  const [participantLimit] = useState(10);
 
   const fetchRsvps = useCallback(async () => {
     const { data } = await supabase
@@ -102,6 +103,8 @@ export default function SessionCard({ session, userId, onDelete }: Props) {
     if (!error && onDelete) onDelete();
   };
 
+  const isSessionFull = rsvps.length >= participantLimit;
+
   return (
     <div className="bg-white text-black rounded-2xl p-6 shadow relative">
       <button
@@ -146,13 +149,16 @@ export default function SessionCard({ session, userId, onDelete }: Props) {
 
       <button
         onClick={handleRSVP}
+        disabled={!isGoing && isSessionFull}
         className={`mt-2 px-4 py-2 rounded text-sm font-medium transition ${
           isGoing
             ? "bg-green-600 text-white hover:bg-green-700"
+            : isSessionFull
+            ? "bg-gray-400 cursor-not-allowed"
             : "bg-blue-600 text-white hover:bg-blue-700"
         }`}
       >
-        {isGoing ? "Cancel RSVP ❌" : "RSVP"}
+        {isGoing ? "Cancel RSVP ❌" : isSessionFull ? "Session Full" : "RSVP"}
       </button>
     </div>
   );

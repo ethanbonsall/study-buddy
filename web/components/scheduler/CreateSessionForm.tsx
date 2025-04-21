@@ -19,6 +19,7 @@ export default function CreateSessionForm({ userId, onCreate }: Props) {
   const [courses, setCourses] = useState<Course[]>([]);
   const [selectedCourseId, setSelectedCourseId] = useState("");
   const [time, setTime] = useState("");
+  const [errors, setErrors] = useState<{[key: string]: string}>({});
 
   useEffect(() => {
     const fetchCourses = async () => {
@@ -29,8 +30,25 @@ export default function CreateSessionForm({ userId, onCreate }: Props) {
     fetchCourses();
   }, [supabase]);
 
+  const validateForm = () => {
+    const newErrors: {[key: string]: string} = {};
+    
+    if (!title.trim()) {
+      newErrors.title = 'Title is required';
+    }
+    
+    const selectedTime = new Date(time);
+    if (selectedTime < new Date()) {
+      newErrors.time = 'Cannot schedule sessions in the past';
+    }
+    
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!validateForm()) return;
     if (!userId || !selectedCourseId || !time) return;
     
     const { error } = await supabase.from("session").insert({
@@ -55,12 +73,17 @@ export default function CreateSessionForm({ userId, onCreate }: Props) {
       <div>
         <label className="block text-sm font-medium mb-1">Study Title</label>
         <input
-          className="border px-3 py-2 w-full rounded"
+          className={`border px-3 py-2 w-full rounded ${
+            errors.title ? 'border-red-500' : ''
+          }`}
           placeholder="Study Title"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           required
         />
+        {errors.title && (
+          <span className="text-red-500 text-xs mt-1">{errors.title}</span>
+        )}
       </div>
       <div>
         <label className="block text-sm font-medium mb-1">Course</label>

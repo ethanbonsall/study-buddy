@@ -15,6 +15,10 @@ export default function PomodoroTimer() {
   const [mode, setMode] = useState('work');
   const [showSettings, setShowSettings] = useState(false);
 
+  // Add session counter
+  const [sessionsCompleted, setSessionsCompleted] = useState(0);
+  const [dailyGoal] = useState(4); // Default 4 sessions per day
+
   // Reset timer function
   const resetTimer = () => {
     setIsRunning(false);
@@ -68,6 +72,7 @@ export default function PomodoroTimer() {
               setMode('break');
               setMinutes(breakMinutes);
               toast.success('Work session completed! Time for a break.');
+              setSessionsCompleted(prev => prev + 1);
             } else {
               setMode('work');
               setMinutes(workMinutes);
@@ -224,6 +229,17 @@ export default function PomodoroTimer() {
                 className="bg-gray-900 border-gray-700 focus:border-gray-600 h-8 text-sm rounded-md"
               />
             </div>
+          </div>
+        </div>
+
+        {/* Session progress display */}
+        <div className="mt-4 text-center text-sm text-gray-400">
+          <p>Sessions today: {sessionsCompleted}/{dailyGoal}</p>
+          <div className="w-full bg-gray-200 rounded-full h-2.5 mt-2">
+            <div 
+              className="bg-green-600 h-2.5 rounded-full transition-all"
+              style={{ width: `${(sessionsCompleted/dailyGoal * 100)}%` }}
+            />
           </div>
         </div>
       </div>
