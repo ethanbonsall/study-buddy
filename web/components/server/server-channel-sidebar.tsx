@@ -52,39 +52,43 @@ export function ServerChannelSidebar({
       <ScrollArea className="h-[calc(100vh-120px)]">
         <SidebarContent>
           {/* ---------------- TEXT CHANNELS ---------------- */}
-          <SidebarGroup className="px-0">
-            <SidebarGroupLabel className="font-semibold">
-              TEXT CHANNELS
-            </SidebarGroupLabel>
-            <SidebarGroupContent>
-              {channels?.map((channel) => (
-                <Fragment key={channel.id}>
-                  <ServerChannelSidebarItem
-                    channel={channel}
-                    isOnlyChannel={channels.length === 1}
-                    selectedChannelId={selectedChannelId}
-                  />
-                </Fragment>
-              ))}
-            </SidebarGroupContent>
-          </SidebarGroup>
+          {channels && channels.length > 0 && (
+            <SidebarGroup className="px-0">
+              <SidebarGroupLabel className="font-semibold">
+                TEXT CHANNELS
+              </SidebarGroupLabel>
+              <SidebarGroupContent>
+                {channels.map((channel) => (
+                  <Fragment key={channel.id}>
+                    <ServerChannelSidebarItem
+                      channel={channel}
+                      isOnlyChannel={channels.length === 1}
+                      selectedChannelId={selectedChannelId}
+                    />
+                  </Fragment>
+                ))}
+              </SidebarGroupContent>
+            </SidebarGroup>
+          )}
 
           {/* ---------------- NOTES SECTION ---------------- */}
-          <SidebarGroup className="px-0 mt-6">
-            <SidebarGroupLabel className="font-semibold">
-              NOTES
-            </SidebarGroupLabel>
-            <SidebarGroupContent>
-              {notes?.map((note) => (
-                <Fragment key={note.id}>
-                  <ServerNoteSidebarItem
-                    note={note}
-                    selectedNoteId={selectedNoteId}
-                  />
-                </Fragment>
-              ))}
-            </SidebarGroupContent>
-          </SidebarGroup>
+          {notes && notes.length > 0 && (
+            <SidebarGroup className="px-0 mt-6">
+              <SidebarGroupLabel className="font-semibold">
+                NOTES
+              </SidebarGroupLabel>
+              <SidebarGroupContent>
+                {notes.map((note) => (
+                  <Fragment key={note.id}>
+                    <ServerNoteSidebarItem
+                      note={note}
+                      selectedNoteId={selectedNoteId}
+                    />
+                  </Fragment>
+                ))}
+              </SidebarGroupContent>
+            </SidebarGroup>
+          )}
 
           {/* ---------------- STUDY TOOLS SECTION ---------------- */}
           <SidebarGroup className="px-0 mt-6">

@@ -10,7 +10,7 @@ export async function createCourseConnection({
   const supabase = createSupabaseComponentClient();
 
   const { data, error } = await supabase
-    .from("course_connection")
+    .from("professor_course_connection")
     .insert([{ professor_id, course_id }])
     .select()
     .single();

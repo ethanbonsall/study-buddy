@@ -39,6 +39,10 @@ export async function searchCourses({
         id,
         major,
         section,
+        school (
+          id,
+          name
+        ),
         professor_course_connection (
           professor:professor_id (
             first_name,
@@ -57,7 +61,6 @@ export async function searchCourses({
 
   if (error) throw error;
 
-  // Optional: filter by professor name (client-side)
   const filtered = professorName
     ? data.filter((c) =>
         c.professor_course_connection?.some((p) =>
