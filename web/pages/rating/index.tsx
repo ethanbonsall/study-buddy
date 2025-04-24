@@ -51,38 +51,40 @@ export default function SearchAcademicsPage() {
   };
 
   return (
-    <div className="relative p-6 max-w-6xl mx-auto space-y-6">
-      <div className="fixed top-6 right-6 z-50 bg-muted text-white rounded-lg p-4 space-y-2 w-60 shadow-lg">
-        <p className="font-semibold">
+    <div className="relative p-8 max-w-full mx-96 space-y-10 text-lg">
+      {/* Top right create panel */}
+      <div className="fixed top-6 right-6 z-50 bg-muted text-white rounded-xl p-6 space-y-4 w-72 shadow-xl text-lg">
+        <p className="font-bold text-xl">
           Can&apos;t find what you&apos;re looking for?
         </p>
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-3">
           <Link
             href="/rating/create/professor"
-            className="bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded text-white text-sm text-center"
+            className="bg-gray-800 hover:bg-gray-700 px-6 py-3 rounded text-white text-base text-center"
           >
             Create Professor
           </Link>
           <Link
             href="/rating/create/class"
-            className="bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded text-white text-sm text-center"
+            className="bg-gray-800 hover:bg-gray-700 px-6 py-3 rounded text-white text-base text-center"
           >
             Create Class
           </Link>
           <Link
             href="/rating/create/school"
-            className="bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded text-white text-sm text-center"
+            className="bg-gray-800 hover:bg-gray-700 px-6 py-3 rounded text-white text-base text-center"
           >
             Create School
           </Link>
         </div>
       </div>
 
-      <h1 className="text-3xl font-bold text-center">Search Academics</h1>
+      <h1 className="text-5xl font-extrabold text-center">Search Academics</h1>
 
-      <div className="flex items-center gap-2">
+      {/* Search controls */}
+      <div className="flex items-center justify-items-center justify-center gap-4">
         <input
-          className="flex-grow p-3 rounded border bg-muted text-white placeholder:text-muted-foreground"
+          className="flex-grow p-4 text-lg rounded border bg-muted max-w-3xl text-white placeholder:text-muted-foreground"
           placeholder="Search by name, department, or major"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
@@ -91,7 +93,7 @@ export default function SearchAcademicsPage() {
           value={category}
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           onChange={(e) => setCategory(e.target.value as any)}
-          className="p-3 rounded border bg-muted text-white"
+          className="p-4 text-lg rounded border bg-muted text-white"
         >
           <option value="all">All</option>
           <option value="professor">Professors</option>
@@ -100,20 +102,20 @@ export default function SearchAcademicsPage() {
         </select>
         <button
           onClick={handleSearch}
-          className="bg-gray-800 hover:bg-gray-700 text-white px-4 py-2 rounded"
+          className="bg-gray-800 hover:bg-gray-700 text-white px-6 py-3 rounded text-lg"
         >
           Search
         </button>
       </div>
 
       {/* Results */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         {professors.length > 0 && (
           <div>
-            <h2 className="font-semibold text-lg mb-2">Professors</h2>
-            <ul className="space-y-2">
+            <h2 className="font-bold text-2xl mb-4">Professors</h2>
+            <ul className="space-y-3">
               {professors.map((p) => (
-                <li key={p.id} className="p-3 bg-muted rounded text-white">
+                <li key={p.id} className="p-4 bg-muted rounded text-white">
                   {p.first_name} {p.last_name} — {p.department}
                 </li>
               ))}
@@ -123,10 +125,10 @@ export default function SearchAcademicsPage() {
 
         {courses.length > 0 && (
           <div>
-            <h2 className="font-semibold text-lg mb-2">Courses</h2>
-            <ul className="space-y-2">
+            <h2 className="font-bold text-2xl mb-4">Courses</h2>
+            <ul className="space-y-3">
               {courses.map((c) => (
-                <li key={c.id} className="p-3 bg-muted rounded text-white">
+                <li key={c.id} className="p-4 bg-muted rounded text-white">
                   {c.major} - Section {c.section}
                 </li>
               ))}
@@ -136,10 +138,10 @@ export default function SearchAcademicsPage() {
 
         {schools.length > 0 && (
           <div>
-            <h2 className="font-semibold text-lg mb-2">Schools</h2>
-            <ul className="space-y-2">
+            <h2 className="font-bold text-2xl mb-4">Schools</h2>
+            <ul className="space-y-3">
               {schools.map((s) => (
-                <li key={s.id} className="p-3 bg-muted rounded text-white">
+                <li key={s.id} className="p-4 bg-muted rounded text-white">
                   {s.name}
                 </li>
               ))}
