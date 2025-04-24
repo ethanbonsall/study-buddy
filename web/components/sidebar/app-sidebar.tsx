@@ -6,7 +6,7 @@
  * @see https://ui.shadcn.com/docs/components/sidebar
  */
 
-import { BotMessageSquare, DoorOpen, Plus } from "lucide-react";
+import { BookUser, DoorOpen, Plus } from "lucide-react";
 
 import {
   Sidebar,
@@ -88,7 +88,7 @@ export function AppSidebar({ ...props }: AppSidebarProps) {
     >
       <ScrollArea className="h-[calc(100vh)]">
         <SidebarHeader className="flex flex-row justify-center items-center w-full h-[55px]">
-          <BotMessageSquare className="size-8" />
+          <BookUser className="size-8" />
         </SidebarHeader>
         <Separator />
         <SidebarContent>
@@ -99,9 +99,7 @@ export function AppSidebar({ ...props }: AppSidebarProps) {
                   servers.map((server) => (
                     <SidebarMenuItem
                       key={server.id}
-                      onClick={() =>
-                        router.push(`/${server.id}/${server.channels[0].id}`)
-                      }
+                      onClick={() => router.push(`/${server.id}/home`)}
                     >
                       {selectedServerId === server.id && (
                         <div className="absolute left-[-8px] h-8 mt-2 w-[3px] rounded bg-foreground"></div>

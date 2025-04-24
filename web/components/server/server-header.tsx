@@ -10,16 +10,18 @@ import {
   Copy,
   DoorClosed,
   Edit,
-  Hash,
   ImageUp,
   Plus,
   Search,
   Trash,
   UsersRound,
+  StickyNote,
+  Server,
+  Hash,
 } from "lucide-react";
 import { Input } from "../ui/input";
 import { z } from "zod";
-import { Server } from "@/utils/supabase/models/server";
+import { Server as SupabaseServer } from "@/utils/supabase/models/server";
 import { Channel } from "@/utils/supabase/models/channel";
 import {
   DropdownMenu,
@@ -68,7 +70,7 @@ import { createNote } from "@/utils/supabase/queries/note";
 
 type ServerHeaderProps = {
   user: User;
-  selectedServer?: z.infer<typeof Server>;
+  selectedServer?: z.infer<typeof SupabaseServer>;
   selectedChannel?: z.infer<typeof Channel>;
   selectedNote?: z.infer<typeof Note>;
   filterQuery?: string;
@@ -446,10 +448,18 @@ export default function ServerHeader({
       />
       <div className="flex flex-row grow items-center justify-between h-full border-r p-3">
         <div className="flex flex-row items-center h-full gap-2">
-          <Hash className="size-5 text-muted-foreground" />
+          {selectedChannel ? (
+            <Hash className="size-5 text-muted-foreground" />
+          ) : selectedNote ? (
+            <StickyNote className="size-5 text-muted-foreground" />
+          ) : (
+            <Server className="size-5 text-muted-foreground" />
+          )}
           <p className="font-bold pt-1">
-            {" "}
-            {selectedChannel?.name ?? selectedNote?.title ?? ""}
+            {selectedChannel?.name ??
+              selectedNote?.title ??
+              selectedServer?.name ??
+              ""}
           </p>
         </div>
         <div className="flex flex-row items-center h-full gap-2">

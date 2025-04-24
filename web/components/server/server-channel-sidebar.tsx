@@ -25,6 +25,7 @@ import { Note } from "@/utils/supabase/models/note";
 import ServerNoteSidebarItem from "./server-note-sidebar-item";
 import ServerSessionsSidebarItem from "./server-sessions-sidebar-item";
 import ServerPomodoroSidebarItem from "./server-pomodoro-sidebar-item";
+import ServerRMPSidebarItem from "./rmp-sidebar-item";
 
 type ServerChannelSidebarProps = {
   user: User;
@@ -87,10 +88,21 @@ export function ServerChannelSidebar({
 
           {/* ---------------- STUDY TOOLS SECTION ---------------- */}
           <SidebarGroup className="px-0 mt-6">
-            <SidebarGroupLabel className="font-semibold">STUDY TOOLS</SidebarGroupLabel>
+            <SidebarGroupLabel className="font-semibold">
+              STUDY TOOLS
+            </SidebarGroupLabel>
             <SidebarGroupContent>
               <ServerSessionsSidebarItem />
               <ServerPomodoroSidebarItem />
+            </SidebarGroupContent>
+          </SidebarGroup>
+          {/* ---------------- RMP SECTION ---------------- */}
+          <SidebarGroup className="px-0 mt-6">
+            <SidebarGroupLabel className="font-semibold">
+              Rate
+            </SidebarGroupLabel>
+            <SidebarGroupContent>
+              <ServerRMPSidebarItem />
             </SidebarGroupContent>
           </SidebarGroup>
         </SidebarContent>

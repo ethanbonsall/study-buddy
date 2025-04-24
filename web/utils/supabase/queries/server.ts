@@ -31,7 +31,7 @@ export const getServers = async (
   const query = supabase
     .from("server")
     .select(
-      `id, name, server_image_url, server_creator_id, channels:channel!server_id (id, name)`
+      `id, name, server_image_url, server_creator_id, channels:channel!server_id (id, name), description, school`
     )
     .in(
       "id",
@@ -84,7 +84,7 @@ export const getServer = async (
   const query = supabase
     .from("server")
     .select(
-      `id, name, server_image_url, server_creator_id, channels:channel!server_id (id, name)`
+      `id, name, server_image_url, server_creator_id, channels:channel!server_id (id, name), description, school`
     )
     .eq("id", serverId)
     .single();
@@ -194,6 +194,28 @@ export const changeServerImage = async (
 
   if (updateError) {
     throw new Error(`Error updating server image: ${updateError.message}`);
+  }
+};
+export const updateServerDetails = async (
+  supabase: SupabaseClient,
+  serverId: string,
+  updates: {
+    name?: string;
+    description?: string;
+    school?: string;
+  }
+): Promise<void> => {
+  const { error: updateError } = await supabase
+    .from("server")
+    .update({
+      ...(updates.name && { name: updates.name }),
+      ...(updates.description && { description: updates.description }),
+      ...(updates.school && { school: updates.school }),
+    })
+    .eq("id", serverId);
+
+  if (updateError) {
+    throw new Error(`Error updating server details: ${updateError.message}`);
   }
 };
 

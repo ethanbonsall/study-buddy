@@ -1,6 +1,6 @@
 import React from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
-import { BotMessageSquare } from "lucide-react";
+import { BookUser } from "lucide-react";
 import { z } from "zod";
 import { Profile } from "@/utils/supabase/models/profile";
 
@@ -15,7 +15,7 @@ export default function ProfileAvatar({
     <Avatar {...props}>
       <AvatarImage src={profile?.avatar_url ?? ""} alt={profile?.username} />
       <AvatarFallback>
-        <BotMessageSquare className="size-4" />
+        <BookUser className="size-4" />
       </AvatarFallback>
     </Avatar>
   );

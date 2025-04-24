@@ -8,7 +8,7 @@ export const getNotes = async (
 ): Promise<z.infer<typeof Note>[]> => {
   const { data: notes, error } = await supabase
     .from("note")
-    .select("id, title, content, course_id, owner")
+    .select("id, title, content, owner")
     .eq("server_id", serverId)
     .order("title", { ascending: true });
 

@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { createSupabaseComponentClient } from "@/utils/supabase/clients/component";
-import { BotMessageSquare } from "lucide-react";
+import { BookUser } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useState } from "react";
@@ -48,7 +48,7 @@ export default function LoginPage() {
                 className="flex flex-col items-center gap-2 font-medium"
               >
                 <div className="flex h-8 w-8 items-center justify-center rounded-md">
-                  <BotMessageSquare className="size-6" />
+                  <BookUser className="size-6" />
                 </div>
               </a>
               <h1 className="text-xl font-bold">Log in to Study Buddy</h1>
