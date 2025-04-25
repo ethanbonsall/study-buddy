@@ -26,6 +26,10 @@ import ServerNoteSidebarItem from "./server-note-sidebar-item";
 import ServerSessionsSidebarItem from "./server-sessions-sidebar-item";
 import ServerPomodoroSidebarItem from "./server-pomodoro-sidebar-item";
 import ServerRMPSidebarItem from "./rmp-sidebar-item";
+import { Users } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/router";
+import { cn } from "@/lib/utils";
 
 type ServerChannelSidebarProps = {
   user: User;
@@ -43,6 +47,8 @@ export function ServerChannelSidebar({
   selectedNoteId,
   ...props
 }: ServerChannelSidebarProps) {
+  const router = useRouter();
+
   return (
     <Sidebar
       collapsible="none"
@@ -107,6 +113,21 @@ export function ServerChannelSidebar({
             </SidebarGroupLabel>
             <SidebarGroupContent>
               <ServerRMPSidebarItem />
+            </SidebarGroupContent>
+          </SidebarGroup>
+          {/* ---------------- STUDY ROOMS SECTION ---------------- */}
+          <SidebarGroup className="px-0">
+            <SidebarGroupLabel className="font-semibold">STUDY ROOMS</SidebarGroupLabel>
+            <SidebarGroupContent>
+              <Link href="/study-rooms">
+                <div className={cn(
+                  "flex items-center gap-2 px-4 py-2 hover:bg-gray-800",
+                  router.pathname === "/study-rooms" && "bg-gray-800"
+                )}>
+                  <Users size={16} />
+                  <span>Study Rooms</span>
+                </div>
+              </Link>
             </SidebarGroupContent>
           </SidebarGroup>
         </SidebarContent>
