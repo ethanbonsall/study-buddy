@@ -13,6 +13,7 @@ import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useRouter } from "next/router";
 import { Toaster } from "sonner";
+import { Analytics } from '@vercel/analytics/next';
 
 // React Query client to be used globally.
 const queryClient = new QueryClient();
@@ -58,6 +59,7 @@ export default function App({ Component, pageProps }: AppProps) {
           <AppSidebar />
           <SidebarInset>
             <Component {...pageProps} />
+            <Analytics />
             <Toaster />
           </SidebarInset>
         </SidebarProvider>
