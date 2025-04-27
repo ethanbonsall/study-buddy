@@ -400,7 +400,7 @@ export default function NotePage({ user }: NotePageProps) {
             </Button>
           </div>
 
-          <div className="flex flex-col flex-1 p-4 bg-black rounded shadow overflow-wrap min-h-0">
+          <div className="flex flex-col flex-1 p-4 rounded shadow overflow-wrap min-h-0">
             {editor ? (
               <EditorContent
                 editor={editor}

@@ -118,7 +118,7 @@ export default function PomodoroTimer() {
   const remainingPercentage = (elapsedSeconds / totalSeconds) * 100;
 
   return (
-    <div className="relative w-full max-w-md mx-auto backdrop-blur-sm bg-opacity-20 bg-gray-900 rounded-xl shadow-lg overflow-hidden border border-gray-800">
+    <div className="relative w-full max-w-md mx-auto backdrop-blur-sm bg-opacity-20 rounded-xl shadow-lg overflow-hidden">
       {/* Mode indicator - top border with animation */}
       <div className={`absolute top-0 left-0 right-0 h-1 ${isWorkMode ? 'bg-red-500' : 'bg-green-500'} transition-all duration-300`}></div>
       
@@ -192,7 +192,7 @@ export default function PomodoroTimer() {
             onClick={toggleSettings}
             disabled={isRunning}
             className={`text-xs text-center w-full py-1 rounded transition-colors ${
-              isRunning ? 'text-gray-500 cursor-not-allowed' : 'text-gray-400 hover:text-white'
+              isRunning ? 'cursor-not-allowed' : 'text-gray-400 hover:text-gray-300'
             }`}
           >
             {showSettings ? 'Hide Settings' : 'Show Settings'}
@@ -204,9 +204,9 @@ export default function PomodoroTimer() {
           overflow-hidden transition-all duration-300 ease-in-out 
           ${showSettings ? 'max-h-60 opacity-100 mt-3' : 'max-h-0 opacity-0'}
         `}>
-          <div className="grid grid-cols-2 gap-4 p-4 bg-gray-800/50 rounded-lg">
+          <div className="grid grid-cols-2 gap-4 p-4 rounded-lg">
             <div>
-              <Label htmlFor="workMinutes" className="text-gray-400 text-xs mb-1 block">Work (min)</Label>
+              <Label htmlFor="workMinutes" className="text-primary text-xs mb-1 block">Work (min)</Label>
               <Input
                 id="workMinutes"
                 type="number"
@@ -214,11 +214,11 @@ export default function PomodoroTimer() {
                 max="60"
                 value={workMinutes}
                 onChange={handleWorkMinutesChange}
-                className="bg-gray-900 border-gray-700 focus:border-gray-600 h-8 text-sm rounded-md"
+                className=" border-gray-700 focus:border-gray-600 h-8 text-sm rounded-md"
               />
             </div>
             <div>
-              <Label htmlFor="breakMinutes" className="text-gray-400 text-xs mb-1 block">Break (min)</Label>
+              <Label htmlFor="breakMinutes" className="text-primary text-xs mb-1 block">Break (min)</Label>
               <Input
                 id="breakMinutes"
                 type="number"
@@ -226,7 +226,7 @@ export default function PomodoroTimer() {
                 max="30"
                 value={breakMinutes}
                 onChange={handleBreakMinutesChange}
-                className="bg-gray-900 border-gray-700 focus:border-gray-600 h-8 text-sm rounded-md"
+                className=" border-gray-700 focus:border-gray-600 h-8 text-sm rounded-md"
               />
             </div>
           </div>

@@ -52,8 +52,8 @@ export default function StudySessionsPage() {
   }, [fetchSessions]);
   
   return (
-    <main className="bg-[#0f172a] min-h-screen p-8 text-white space-y-10">
-      <h1 className="text-4xl font-bold">Study Sessions</h1>
+    <main className="min-h-screen p-8 text-white space-y-10">
+      <h1 className="text-primary text-4xl font-bold">Study Sessions</h1>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {sessions.map((session) => (
           <SessionCard
@@ -82,7 +82,7 @@ export default function StudySessionsPage() {
             placeholder="Enter your email address"
             className="w-full border px-3 py-2 rounded mb-4 max-w-sm"
           />
-          <button className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-500">
+          <button className="bg-primary text-white px-4 py-2 rounded hover:bg-blue-700 transition duration-200">
             Invite
           </button>
         </div>
