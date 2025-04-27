@@ -52,8 +52,8 @@ export default function StudySessionsPage() {
   }, [fetchSessions]);
   
   return (
-    <main className="min-h-screen p-8 text-white space-y-10">
-      <h1 className="text-primary text-4xl font-bold">Study Sessions</h1>
+    <main className="min-h-screen p-8 text-primary space-y-10">
+      <h1 className="text- text-4xl font-bold">Study Sessions</h1>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {sessions.map((session) => (
           <SessionCard

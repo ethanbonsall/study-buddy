@@ -52,7 +52,7 @@ export default function App({ Component, pageProps }: AppProps) {
         <SidebarProvider
           style={
             {
-              "--sidebar-width": "240px",
+              "--sidebar-width": "340px",
             } as React.CSSProperties
           }
         >

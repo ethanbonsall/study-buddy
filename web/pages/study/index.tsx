@@ -52,7 +52,6 @@ export default function StudySessionPage({ user }: StudySessionPageProps) {
       <header className="border-b">
         <div className="container mx-auto p-4 flex justify-between items-center">
           <h1 className="text-2xl font-bold">StudyHub</h1>
-          <NavUser user={user} />
         </div>
       </header>
       

@@ -12,7 +12,7 @@ import { ServerUserSidebar } from "@/components/server/server-user-sidebar";
 import { createSupabaseServerClient } from "@/utils/supabase/clients/server-props";
 import { GetServerSidePropsContext } from "next";
 import { getCoursesForServer } from "@/utils/supabase/queries/course_connections";
-import { Settings } from "lucide-react";
+import { Moon, Settings, Sun } from "lucide-react";
 
 export type ServerPageProps = { user: User };
 
@@ -23,9 +23,44 @@ export default function ServerPage({ user }: ServerPageProps) {
   };
   const [filterQuery, setFilterQuery] = useState<string>("");
   const supabase = createSupabaseComponentClient();
+  // Dark mode state
+  const [darkMode, setDarkMode] = useState<boolean>(false);
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [connectedCourses, setConnectedCourses] = useState<any[]>([]);
+
+  // Initialize dark mode on component mount
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const savedMode = localStorage.getItem('darkMode');
+      if (savedMode !== null) {
+        setDarkMode(savedMode === 'true');
+      } else {
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        setDarkMode(prefersDark);
+      }
+      
+      applyDarkMode(savedMode === 'true' || 
+        (savedMode === null && window.matchMedia('(prefers-color-scheme: dark)').matches));
+    }
+  }, []);
+
+  // Toggle dark mode function
+  const toggleDarkMode = () => {
+    const newMode = !darkMode;
+    setDarkMode(newMode);
+    localStorage.setItem('darkMode', String(newMode));
+    applyDarkMode(newMode);
+  };
+
+  // Apply dark mode to document - uses the .dark class
+  const applyDarkMode = (isDark: boolean) => {
+    if (isDark) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  };
 
   useEffect(() => {
     const fetchConnectedCourses = async () => {
@@ -131,8 +166,19 @@ export default function ServerPage({ user }: ServerPageProps) {
               )}
             </div>
 
-            {/* Settings Button */}
-            <div>
+            {/* Settings and Dark Mode Buttons */}
+            <div className="flex space-x-2">
+              <button
+                onClick={toggleDarkMode}
+                className="p-3 rounded-full bg-secondary/50 hover:bg-secondary transition"
+                title={darkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
+              >
+                {darkMode ? (
+                  <Sun className="w-8 h-8 text-primary" />
+                ) : (
+                  <Moon className="w-8 h-8 text-primary" />
+                )}
+              </button>
               <button
                 onClick={() => router.push(`/${serverId}/home/settings`)}
                 className="p-3 rounded-full hover:bg-muted/40 transition"
