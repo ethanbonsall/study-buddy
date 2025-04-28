@@ -9,12 +9,12 @@ export default function StudySessionsPage() {
   const supabase = createSupabaseComponentClient();
   const [sessions, setSessions] = useState<StudySession[]>([]);
   const [userId, setUserId] = useState<string | null>(null);
-  
+
   const fetchSessions = useCallback(async () => {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    
+
     if (!user) {
       setUserId("mock-user");
       setSessions([
@@ -37,27 +37,27 @@ export default function StudySessionsPage() {
       ]);
       return;
     }
-    
+
     setUserId(user.id);
     const { data } = await supabase
       .from("session")
       .select("*, course(title)")
       .order("time", { ascending: false });
-    
+
     if (data) setSessions(data as StudySession[]);
   }, [supabase]);
-  
+
   useEffect(() => {
     fetchSessions();
   }, [fetchSessions]);
-  
+
   return (
     <div className="min-h-screen bg-background">
       <main className="container mx-auto p-6">
         <div className="flex justify-between items-center mb-8">
           <h1 className="text-4xl font-bold text-primary">Study Sessions</h1>
         </div>
-        
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
           {sessions.map((session) => (
             <SessionCard
@@ -68,7 +68,7 @@ export default function StudySessionsPage() {
             />
           ))}
         </div>
-        
+
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="bg-white text-black rounded-2xl shadow p-6">
             <h2 className="text-xl font-bold mb-2">Create a Study Group</h2>

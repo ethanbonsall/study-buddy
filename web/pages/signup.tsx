@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { createSupabaseComponentClient } from "@/utils/supabase/clients/component";
 import { AtSign, BotMessageSquare } from "lucide-react";
+import Head from "next/head";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useState } from "react";
@@ -42,6 +43,20 @@ export default function SignUpPage() {
 
   return (
     <div className="flex min-h-[calc(100svh-164px)] flex-col items-center justify-center gap-6 bg-background p-6 md:p-10">
+      <Head>
+        <title>
+          Study Buddy: A place for people to get through school together
+        </title>
+        <meta
+          name="description"
+          content="Study Buddy is a community where students can collaborate, learn, and succeed together."
+        />
+        <meta
+          name="keywords"
+          content="Study Buddy, student collaboration, education, learning, school, university"
+        />
+        <meta name="author" content="Study Buddy Team" />
+      </Head>
       <div className="w-full max-w-sm">
         <div className="flex flex-col gap-6">
           <div className="flex flex-col gap-6">

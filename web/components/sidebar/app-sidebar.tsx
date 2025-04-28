@@ -6,7 +6,15 @@
  * @see https://ui.shadcn.com/docs/components/sidebar
  */
 
-import { BookUser, DoorOpen, Plus, Clock, Brain, Star, Users } from "lucide-react";
+import {
+  BookUser,
+  DoorOpen,
+  Plus,
+  Clock,
+  Brain,
+  Star,
+  Users,
+} from "lucide-react";
 
 import {
   Sidebar,
@@ -53,7 +61,12 @@ import { Button } from "../ui/button";
 import { toast } from "sonner";
 import { DialogDescription } from "@radix-ui/react-dialog";
 import { broadcastUserChange } from "@/utils/supabase/realtime/broadcasts";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 type AppSidebarProps = React.ComponentProps<typeof Sidebar>;
 
@@ -125,24 +138,20 @@ export function AppSidebar({ ...props }: AppSidebarProps) {
                     </SidebarMenuItem>
                   ))}
 
-<SidebarMenuItem>
+                <SidebarMenuItem>
                   <DropdownMenu
                     open={dropdownOpen}
                     onOpenChange={(isOpen) => setDropdownOpen(isOpen)}
                   >
                     <DropdownMenuTrigger asChild>
-                      <SidebarMenuButton
-                        size="lg"
-                        asChild
-                        className="md:h-12 md:p-0"
+                      <button
+                        type="button"
+                        aria-label="Create new server"
                         onClick={() => setNewServerDialogOpen(true)}
+                        className="bg-sidebar-accent flex aspect-square size-12 items-center justify-center rounded-full md:h-12 md:p-0"
                       >
-                        <a href="#">
-                          <div className="bg-sidebar-accent flex aspect-square size-12 items-center justify-center rounded-full">
-                            <Plus className="size-6 text-foreground" />
-                          </div>
-                        </a>
-                      </SidebarMenuButton>
+                        <Plus className="size-6 text-foreground" />
+                      </button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent
                       className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg"
@@ -299,7 +308,7 @@ export function AppSidebar({ ...props }: AppSidebarProps) {
                           size="lg"
                           asChild
                           className="md:h-12 md:p-0"
-                          onClick={() => router.push('/sessions')}
+                          onClick={() => router.push("/sessions")}
                         >
                           <div className="bg-sidebar-accent flex aspect-square size-12 items-center justify-center rounded-full hover:rounded-xl">
                             <Clock className="size-6 text-foreground" />
@@ -322,7 +331,7 @@ export function AppSidebar({ ...props }: AppSidebarProps) {
                           size="lg"
                           asChild
                           className="md:h-12 md:p-0"
-                          onClick={() => router.push('/study')}
+                          onClick={() => router.push("/study")}
                         >
                           <div className="bg-sidebar-accent flex aspect-square size-12 items-center justify-center rounded-full hover:rounded-xl">
                             <Brain className="size-6 text-foreground" />
@@ -345,7 +354,7 @@ export function AppSidebar({ ...props }: AppSidebarProps) {
                           size="lg"
                           asChild
                           className="md:h-12 md:p-0"
-                          onClick={() => router.push('/rating')}
+                          onClick={() => router.push("/rating")}
                         >
                           <div className="bg-sidebar-accent flex aspect-square size-12 items-center justify-center rounded-full hover:rounded-xl">
                             <Star className="size-6 text-foreground" />
@@ -368,7 +377,7 @@ export function AppSidebar({ ...props }: AppSidebarProps) {
                           size="lg"
                           asChild
                           className="md:h-12 md:p-0"
-                          onClick={() => router.push('/study-rooms')}
+                          onClick={() => router.push("/study-rooms")}
                         >
                           <div className="bg-sidebar-accent flex aspect-square size-12 items-center justify-center rounded-full hover:rounded-xl">
                             <Users className="size-6 text-foreground" />

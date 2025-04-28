@@ -14,6 +14,7 @@ import { getServers } from "@/utils/supabase/queries/server";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowBigLeftDash } from "lucide-react";
 import { GetServerSidePropsContext } from "next";
+import Head from "next/head";
 import { useRouter } from "next/router";
 import { useEffect } from "react";
 
@@ -43,6 +44,20 @@ export default function Home() {
 
   return (
     <div>
+      <Head>
+        <title>
+          Study Buddy: A place for people to get through school together
+        </title>
+        <meta
+          name="description"
+          content="Study Buddy is a community where students can collaborate, learn, and succeed together."
+        />
+        <meta
+          name="keywords"
+          content="Study Buddy, student collaboration, education, learning, school, university"
+        />
+        <meta name="author" content="Study Buddy Team" />
+      </Head>
       <p className="font-bold text-lg p-6">Welcome!</p>
       <div className="flex flex-row gap-3 px-6 pt-2">
         <ArrowBigLeftDash />

@@ -14,8 +14,8 @@ export const Server = z.object({
   server_image_url: z.string().nullable(),
   channels: Channel.array(),
   server_creator_id: z.string(),
-  description: z.string().nullable(),
-  school: z.string().nullable(),
+  description: z.string().nullable().optional(),
+  school: z.string().nullable().optional(),
 });
 
 export const EditedServer = Server.omit({

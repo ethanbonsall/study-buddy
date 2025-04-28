@@ -32,8 +32,17 @@ export default function App({ Component, pageProps }: AppProps) {
       <QueryClientProvider client={queryClient}>
         <Head>
           <title>
-            Study Hub: A place for people to study and get through school
+            Study Buddy: A place for people to get through school together
           </title>
+          <meta
+            name="description"
+            content="Study Buddy is a community where students can collaborate, learn, and succeed together."
+          />
+          <meta
+            name="keywords"
+            content="Study Buddy, student collaboration, education, learning, school, university"
+          />
+          <meta name="author" content="Study Hub Team" />
         </Head>
         <ThemeProvider
           attribute="class"

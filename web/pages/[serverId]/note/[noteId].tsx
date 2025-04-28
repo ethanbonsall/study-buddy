@@ -279,6 +279,7 @@ export default function NotePage({ user }: NotePageProps) {
     return (
       <select
         className="bg-transparent border-none focus:outline-none text-sm"
+        aria-label="Select font size"
         value={currentSize}
         onChange={(e) => {
           editor?.chain().focus().setFontSize(`${e.target.value}px`).run();
@@ -411,6 +412,9 @@ export default function NotePage({ user }: NotePageProps) {
                   }
                 }}
                 className="flex-1 h-full focus:outline-none focus:ring-0"
+                aria-label="Note editor"
+                role="textbox"
+                aria-multiline="true"
               />
             ) : (
               <div className="text-muted">Loading editor...</div>

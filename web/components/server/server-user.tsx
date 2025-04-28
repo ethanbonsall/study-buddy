@@ -23,7 +23,7 @@ export default function ServerUserView({
     <SidebarMenuButton asChild className="h-12 p-3">
       <div className="flex flex-row gap-3 p-2">
         <ProfileAvatar profile={profile} />
-        <a className="font-semibold">{profile.display_name}</a>
+        <div className="font-semibold">{profile.display_name}</div>
         {isAdmin && <Crown className="ml-1 text-amber-400" />}
       </div>
     </SidebarMenuButton>

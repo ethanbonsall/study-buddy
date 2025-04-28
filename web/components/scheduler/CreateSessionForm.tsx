@@ -19,29 +19,29 @@ export default function CreateSessionForm({ userId, onCreate }: Props) {
   const [courses, setCourses] = useState<Course[]>([]);
   const [selectedCourseId, setSelectedCourseId] = useState("");
   const [time, setTime] = useState("");
-  const [errors, setErrors] = useState<{[key: string]: string}>({});
+  const [errors, setErrors] = useState<{ [key: string]: string }>({});
 
   useEffect(() => {
     const fetchCourses = async () => {
       const { data } = await supabase.from("course").select("*");
       if (data) setCourses(data);
     };
-    
+
     fetchCourses();
   }, [supabase]);
 
   const validateForm = () => {
-    const newErrors: {[key: string]: string} = {};
-    
+    const newErrors: { [key: string]: string } = {};
+
     if (!title.trim()) {
-      newErrors.title = 'Title is required';
+      newErrors.title = "Title is required";
     }
-    
+
     const selectedTime = new Date(time);
     if (selectedTime < new Date()) {
-      newErrors.time = 'Cannot schedule sessions in the past';
+      newErrors.time = "Cannot schedule sessions in the past";
     }
-    
+
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -50,14 +50,14 @@ export default function CreateSessionForm({ userId, onCreate }: Props) {
     e.preventDefault();
     if (!validateForm()) return;
     if (!userId || !selectedCourseId || !time) return;
-    
+
     const { error } = await supabase.from("session").insert({
       title,
       course_id: selectedCourseId,
       time: new Date(time).toISOString(),
       owner: userId,
     });
-    
+
     if (error) {
       console.error("Supabase insert failed:", error.message);
     } else {
@@ -74,7 +74,7 @@ export default function CreateSessionForm({ userId, onCreate }: Props) {
         <label className="block text-sm font-medium mb-1">Study Title</label>
         <input
           className={`border px-3 py-2 w-full rounded ${
-            errors.title ? 'border-red-500' : ''
+            errors.title ? "border-red-500" : ""
           }`}
           placeholder="Study Title"
           value={title}
@@ -86,8 +86,11 @@ export default function CreateSessionForm({ userId, onCreate }: Props) {
         )}
       </div>
       <div>
-        <label className="block text-sm font-medium mb-1">Course</label>
+        <label htmlFor="course" className="block text-sm font-medium mb-1">
+          Course
+        </label>
         <select
+          id="course"
           className="border px-3 py-2 w-full rounded"
           value={selectedCourseId}
           onChange={(e) => setSelectedCourseId(e.target.value)}
@@ -101,16 +104,22 @@ export default function CreateSessionForm({ userId, onCreate }: Props) {
           ))}
         </select>
       </div>
-      <input
-        type="datetime-local"
-        value={time}
-        onChange={(e) => setTime(e.target.value)}
-        required
-        className="border px-3 py-2 w-full rounded"
-        style={{
-          colorScheme: "light",
-        }}
-      />
+      <div className="flex flex-col gap-2 mb-4">
+        <label htmlFor="time" className="text-text">
+          Select Time
+        </label>
+        <input
+          id="time"
+          type="datetime-local"
+          value={time}
+          onChange={(e) => setTime(e.target.value)}
+          required
+          className="border px-3 py-2 w-full rounded"
+          style={{
+            colorScheme: "light",
+          }}
+        />
+      </div>
       <button
         type="submit"
         className="bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700"

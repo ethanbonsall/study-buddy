@@ -10,7 +10,7 @@ interface Props {
 export default function Calendar({ sessions }: Props) {
   const [selectedDate, setSelectedDate] = useState(() => {
     const today = new Date();
-    return today.toISOString().split("T")[0]; 
+    return today.toISOString().split("T")[0];
   });
 
   const filtered = sessions.filter((session) => {
@@ -20,18 +20,21 @@ export default function Calendar({ sessions }: Props) {
 
   return (
     <div className="w-full">
-      <label className="block text-sm font-semibold mb-1 text-black">
-        Select a date
-      </label>
-      <input
-        type="date"
-        className="border px-3 py-2 rounded w-full mb-4"
-        value={selectedDate}
-        onChange={(e) => setSelectedDate(e.target.value)}
-        style={{
+      <div className="flex flex-col gap-2 mb-4">
+        <label htmlFor="selectedDate" className="text-text">
+          Select A Date
+        </label>
+        <input
+          id="selectedDate"
+          type="date"
+          className="border px-3 py-2 rounded w-full"
+          value={selectedDate}
+          onChange={(e) => setSelectedDate(e.target.value)}
+          style={{
             colorScheme: "light",
           }}
-      />
+        />
+      </div>
 
       {filtered.length === 0 ? (
         <p className="text-sm text-gray-600">No sessions on this date.</p>
@@ -45,7 +48,8 @@ export default function Calendar({ sessions }: Props) {
 
             return (
               <li key={session.id} className="text-sm text-black">
-                <strong>{session.title}</strong> – {time} @ {session.course?.title || "Unknown"}
+                <strong>{session.title}</strong> – {time} @{" "}
+                {session.course?.title || "Unknown"}
               </li>
             );
           })}

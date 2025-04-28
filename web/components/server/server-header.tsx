@@ -110,17 +110,19 @@ export default function ServerHeader({
         open={dropdownOpen}
         onOpenChange={(isOpen) => setDropdownOpen(isOpen)}
       >
-        <DropdownMenuTrigger
-          className="hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-          asChild
-        >
-          <div className="flex flex-row w-[240px] items-center justify-between h-full border-r p-3">
+        <DropdownMenuTrigger asChild>
+          <button
+            type="button"
+            aria-haspopup="menu"
+            aria-expanded={dropdownOpen}
+            className="flex flex-row w-[240px] items-center justify-between h-full border-r p-3 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+          >
             <div className="flex flex-row items-center h-full gap-2">
               <UsersRound className="size-5 text-muted-foreground" />
               <p className="font-bold">{selectedServer?.name ?? ""}</p>
             </div>
             <ChevronDown className="size-4" />
-          </div>
+          </button>
         </DropdownMenuTrigger>
         <DropdownMenuContent
           className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg"
