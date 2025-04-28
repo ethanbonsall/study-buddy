@@ -4,7 +4,6 @@ import { createSupabaseComponentClient } from "@/utils/supabase/clients/componen
 import { User } from "@supabase/supabase-js";
 import { StudyRoom } from "@/types/study-room";
 import { StudyRoomList } from "@/components/study/study-room-list";
-import { ServerChannelSidebar } from "@/components/server/server-channel-sidebar";
 import { useState, useEffect } from "react";
 import { CreateStudyRoomDialog } from "@/components/study/create-study-room-dialog";
 
@@ -45,11 +44,10 @@ export default function StudyRoomsPage({ user, initialRooms }: StudyRoomsPagePro
   }, [supabase]);
 
   return (
-    <div className="flex h-screen">
-      <ServerChannelSidebar user={user} />
-      <main className="flex-1 p-6">
-        <div className="flex justify-between items-center mb-6">
-          <h1 className="text-2xl font-bold">Study Rooms</h1>
+    <div className="min-h-screen bg-background">
+      <main className="container mx-auto p-6">
+        <div className="flex justify-between items-center mb-8">
+          <h1 className="text-4xl font-bold text-primary">Study Rooms</h1>
           <CreateStudyRoomDialog onRoomCreated={async () => {
             const { data } = await supabase
               .from('study_rooms')
