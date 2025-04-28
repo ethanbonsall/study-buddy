@@ -58,7 +58,7 @@ export default function SchoolPage({ user }: NotePageProps) {
   return (
     <div className="flex flex-row grow">
       <ServerChannelSidebar user={user} />
-      <div className="max-w-6xl mx-auto p-8 text-white space-y-12">
+      <div className="max-w-6xl mx-auto p-8 space-y-12">
         <h1 className="text-4xl font-bold">
           {schoolName ? `${schoolName} Overview` : "Loading..."}
         </h1>
@@ -69,7 +69,7 @@ export default function SchoolPage({ user }: NotePageProps) {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {courses.map((course) => (
               <Link key={course.id} href={`/rating/class/${course.id}`}>
-                <div className="p-6 bg-muted rounded-xl shadow hover:bg-gray-700 cursor-pointer">
+                <div className="p-6 bg-muted rounded-xl shadow hover:text-gray-300 cursor-pointer">
                   <h3 className="text-xl font-medium">{course.major}</h3>
                   <p className="text-sm text-muted-foreground">
                     Section {course.section}

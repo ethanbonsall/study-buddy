@@ -73,15 +73,15 @@ export default function SearchAcademicsPage() {
         {/* Search controls - moved up and simplified structure */}
         <div className="flex gap-4 mb-6 max-w-3xl">
           <input
-            className="flex-grow p-4 text-lg rounded border bg-muted text-white placeholder:text-muted-foreground"
+            className="flex-grow p-4 text-lg rounded border bg-muted placeholder:text-muted-foreground"
             placeholder="Search by name, department, or major"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
           <select
             value={category}
-            onChange={(e) => setCategory(e.target.value as any)}
-            className="p-4 text-lg rounded border bg-muted text-white"
+            onChange={(e) => setCategory(e.target.value as "all" | "professor" | "course" | "school")}
+            className="p-4 text-lg rounded border bg-muted"
           >
             <option value="all">All</option>
             <option value="professor">Professors</option>
@@ -90,7 +90,7 @@ export default function SearchAcademicsPage() {
           </select>
           <button
             onClick={handleSearch}
-            className="bg-gray-800 hover:bg-gray-700 text-white px-6 py-3 rounded text-lg"
+            className="bg-secondary hover:bg-primary px-6 py-3 rounded text-lg"
           >
             Search
           </button>
@@ -103,9 +103,9 @@ export default function SearchAcademicsPage() {
               <h2 className="font-bold text-2xl mb-4">Professors</h2>
               <ul className="space-y-3">
                 {professors.map((p) => (
-                  <li key={p.id} className="p-4 bg-muted rounded text-white">
+                  <li key={p.id} className="p-4 bg-muted rounded">
                     <Link href={`/rating/professor/${p.id}`}>
-                      <span className="underline hover:text-gray-300 cursor-pointer">
+                      <span className="hover:text-gray-350 cursor-pointer">
                         {p.first_name} {p.last_name}
                       </span>
                     </Link>{" "}
@@ -121,7 +121,7 @@ export default function SearchAcademicsPage() {
               <h2 className="font-bold text-2xl mb-4">Courses</h2>
               <ul className="space-y-3">
                 {courses.map((c) => (
-                  <li key={c.id} className="p-4 bg-muted rounded text-white">
+                  <li key={c.id} className="p-4 bg-muted rounded\">
                     <div className="text-sm text-muted-foreground mb-1">
                       <Link href={`/rating/school/${c.school?.id}`}>
                         <span className="underline hover:text-gray-300 cursor-pointer">
@@ -145,7 +145,7 @@ export default function SearchAcademicsPage() {
               <h2 className="font-bold text-2xl mb-4">Schools</h2>
               <ul className="space-y-3">
                 {schools.map((s) => (
-                  <li key={s.id} className="p-4 bg-muted rounded text-white">
+                  <li key={s.id} className="p-4 bg-muted rounded">
                     <Link href={`/rating/school/${s.id}`}>
                       <span className="underline hover:text-gray-300 cursor-pointer">
                         {s.name}
@@ -159,26 +159,26 @@ export default function SearchAcademicsPage() {
         </div>
 
         {/* Create panel - kept fixed position */}
-        <div className="fixed top-6 right-6 z-50 bg-muted text-white rounded-xl p-6 space-y-4 w-72 shadow-xl text-lg">
+        <div className="fixed top-6 right-6 z-50 bg-muted rounded-xl p-6 space-y-4 w-72 shadow-xl text-lg">
           <p className="font-bold text-xl">
             Can&apos;t find what you&apos;re looking for?
           </p>
           <div className="flex flex-col gap-3">
             <Link
               href="/rating/create/professor"
-              className="bg-gray-800 hover:bg-gray-700 px-6 py-3 rounded text-white text-base text-center"
+              className="bg-primary  hover:text-gray-300 px-6 py-3 rounded text-base text-center"
             >
               Create Professor
             </Link>
             <Link
               href="/rating/create/class"
-              className="bg-gray-800 hover:bg-gray-700 px-6 py-3 rounded text-white text-base text-center"
+              className="bg-primary  hover:text-gray-300 px-6 py-3 rounded text-base text-center"
             >
               Create Class
             </Link>
             <Link
               href="/rating/create/school"
-              className="bg-gray-800 hover:bg-gray-700 px-6 py-3 rounded text-white text-base text-center"
+              className="bg-primary  hover:text-gray-300 px-6 py-3 rounded text-base text-center"
             >
               Create School
             </Link>

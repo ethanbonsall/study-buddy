@@ -91,13 +91,13 @@ export default function ProfessorPage({
           <h1 className="text-4xl font-bold">
             {professor.first_name} {professor.last_name}
           </h1>
-          <p className="text-lg text-gray-300">
+          <p className="text-lg">
             Department: {professor.department}
           </p>
-          <p className="text-lg text-gray-300">
+          <p className="text-lg">
             School: {professor.school.name}
           </p>
-          <p className="text-lg text-gray-300">
+          <p className="text-lg">
             Rating:{" "}
             {averageScoreState !== null
               ? `${averageScoreState.toFixed(2)} (${totalRatingsState} ratings)`
@@ -106,7 +106,7 @@ export default function ProfessorPage({
           {user && (
             <button
               onClick={() => setShowReview((prev) => !prev)}
-              className="mt-4 bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded"
+              className="mt-4 bg-primary hover:bg-blue-500  px-4 py-2 rounded"
             >
               {showReview ? "Cancel" : "Leave a Review"}
             </button>
@@ -136,7 +136,7 @@ export default function ProfessorPage({
             </div>
 
             <textarea
-              className="w-full p-3 border rounded bg-muted text-white"
+              className="w-full p-3 border rounded bg-muted"
               placeholder="Leave a comment (optional)"
               value={comment}
               onChange={(e) => setComment(e.target.value)}
@@ -144,7 +144,7 @@ export default function ProfessorPage({
 
             <button
               onClick={() => handleStarClick(hoveredStar || userRating || 0)}
-              className="bg-blue-600 hover:bg-blue-500 text-white px-6 py-2 rounded"
+              className="bg-blue-600 hover:bg-blue-500 px-6 py-2 rounded"
               disabled={loading || (!userRating && !hoveredStar)}
             >
               Submit Review

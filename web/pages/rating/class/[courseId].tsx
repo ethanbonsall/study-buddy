@@ -81,13 +81,13 @@ export default function ClassPage({ user }: NotePageProps) {
   }, [courseId]);
 
   if (!course) {
-    return <div className="p-8 text-white text-xl">Loading...</div>;
+    return <div className="p-8 text-xl">Loading...</div>;
   }
 
   return (
     <div className="flex flex-row grow">
       <ServerChannelSidebar user={user} />
-      <div className="max-w-5xl mx-auto p-8 text-white space-y-12">
+      <div className="max-w-5xl mx-auto p-8 space-y-12">
         <h1 className="text-4xl font-bold">
           {course.major} - Section {course.section}
         </h1>

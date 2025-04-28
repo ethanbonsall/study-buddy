@@ -29,7 +29,7 @@ export function StudyRoomChat({ roomId, user }: StudyRoomChatProps) {
     const messagesEndRef = useRef<HTMLDivElement>(null);
     const supabase = createSupabaseComponentClient();
 
-    const formatMessageWithUser = (message: any, email: string | null) => ({
+    const formatMessageWithUser = (message: Omit<Message, 'profiles'>, email: string | null) => ({
         id: message.id,
         content: message.content,
         user_id: message.user_id,
