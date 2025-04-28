@@ -13,7 +13,8 @@ import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useRouter } from "next/router";
 import { Toaster } from "sonner";
-import { Analytics } from '@vercel/analytics/next';
+import { Analytics } from "@vercel/analytics/next";
+import Head from "next/head";
 
 // React Query client to be used globally.
 const queryClient = new QueryClient();
@@ -29,6 +30,11 @@ export default function App({ Component, pageProps }: AppProps) {
   if (excludedRoutes.includes(router.pathname)) {
     return (
       <QueryClientProvider client={queryClient}>
+        <Head>
+          <title>
+            Study Hub: A place for people to study and get through school
+          </title>
+        </Head>
         <ThemeProvider
           attribute="class"
           defaultTheme="default"
