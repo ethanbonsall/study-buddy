@@ -87,7 +87,7 @@ export default function StudySessionsPage() {
               placeholder="Enter your email address"
               className="w-full border px-3 py-2 rounded mb-4 max-w-sm"
             />
-            <button className="bg-primary text-white px-4 py-2 rounded hover:bg-blue-700 transition duration-200">
+            <button className="bg-secondary text-white px-4 py-2 rounded hover:bg-blue-700 transition duration-200">
               Invite
             </button>
           </div>
