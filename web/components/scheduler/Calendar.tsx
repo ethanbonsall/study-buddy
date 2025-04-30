@@ -32,26 +32,26 @@ export default function CalendarView({ sessions }: Props) {
         <label className="text-text text-sm font-medium">Select a Date</label>
         <Popover>
           <PopoverTrigger asChild>
-            <button className="w-full px-3 py-2 border border-muted/30 bg-muted text-white rounded-md flex justify-between items-center">
+            <button className="w-full px-3 py-2 border border-primary/30 bg-primary text-text rounded-md flex justify-between items-center">
               <span>
                 {selectedDate ? format(selectedDate, "PPP") : "Pick a date"}
               </span>
               <CalendarIcon className="w-4 h-4 opacity-50" />
             </button>
           </PopoverTrigger>
-          <PopoverContent className="w-auto p-0 bg-muted text-white">
+          <PopoverContent className="w-auto p-0 bg-primary text-text">
             <Calendar
               mode="single"
               selected={selectedDate}
               onSelect={(date) => setSelectedDate(date ?? undefined)}
-              className="rounded-md bg-muted"
+              className="rounded-md bg-secondary text-text"
             />
           </PopoverContent>
         </Popover>
       </div>
 
       {filtered.length === 0 ? (
-        <p className="text-sm text-gray-400">No sessions on this date.</p>
+        <p className="text-sm text-text">No sessions on this date.</p>
       ) : (
         <ul className="space-y-2">
           {filtered.map((session) => {
