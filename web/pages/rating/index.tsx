@@ -6,6 +6,7 @@ import { searchSchools } from "@/utils/supabase/queries/school";
 import { createSupabaseServerClient } from "@/utils/supabase/clients/server-props";
 import { GetServerSidePropsContext } from "next";
 import { User } from "@supabase/supabase-js";
+import { ChevronDown, ChevronUp } from "lucide-react";
 export type NotePageProps = { user: User };
 
 export default function SearchAcademicsPage() {
@@ -13,6 +14,7 @@ export default function SearchAcademicsPage() {
   const [category, setCategory] = useState<
     "all" | "professor" | "course" | "school"
   >("all");
+  const [isOpen, setIsOpen] = useState(true);
 
   const [professors, setProfessors] = useState<
     { id: string; first_name: string; last_name: string; department: string }[]
@@ -80,7 +82,11 @@ export default function SearchAcademicsPage() {
           />
           <select
             value={category}
-            onChange={(e) => setCategory(e.target.value as "all" | "professor" | "course" | "school")}
+            onChange={(e) =>
+              setCategory(
+                e.target.value as "all" | "professor" | "course" | "school"
+              )
+            }
             className="p-4 text-lg rounded border bg-muted"
           >
             <option value="all">All</option>
@@ -142,7 +148,7 @@ export default function SearchAcademicsPage() {
 
           {schools.length > 0 && (
             <div>
-              <h2 className="font-bold text-2xl mb-4">Schools</h2>
+              <h2 className="font-bold text-2xl mb-4 z-10">Schools</h2>
               <ul className="space-y-3">
                 {schools.map((s) => (
                   <li key={s.id} className="p-4 bg-muted rounded">
@@ -158,30 +164,47 @@ export default function SearchAcademicsPage() {
           )}
         </div>
 
-        {/* Create panel - kept fixed position */}
-        <div className="fixed top-6 right-6 z-50 bg-muted rounded-xl p-6 space-y-4 w-72 shadow-xl text-lg">
-          <p className="font-bold text-xl">
-            Can&apos;t find what you&apos;re looking for?
-          </p>
-          <div className="flex flex-col gap-3">
-            <Link
-              href="/rating/create/professor"
-              className="bg-primary  hover:text-gray-300 px-6 py-3 rounded text-base text-center"
+        <div
+          className={`fixed top-6 right-6 z-50 bg-muted rounded-xl p-6 w-72 shadow-xl text-lg transition-all duration-300 ${
+            isOpen ? "space-y-4" : "p-3"
+          }`}
+        >
+          <div className="flex justify-end">
+            <button
+              onClick={() => setIsOpen((prev) => !prev)}
+              className="text-text text-xl font-semibold transition"
             >
-              Create Professor
-            </Link>
-            <Link
-              href="/rating/create/class"
-              className="bg-primary  hover:text-gray-300 px-6 py-3 rounded text-base text-center"
-            >
-              Create Class
-            </Link>
-            <Link
-              href="/rating/create/school"
-              className="bg-primary  hover:text-gray-300 px-6 py-3 rounded text-base text-center"
-            >
-              Create School
-            </Link>
+              <div className="flex flex-row">
+                Can&apos;t find what you&apos;re looking for?
+                {isOpen ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+              </div>
+            </button>
+          </div>
+          <div
+            className={`overflow-hidden transition-all duration-300 ${
+              isOpen ? "max-h-[600px] opacity-100" : "max-h-0 opacity-0"
+            }`}
+          >
+            <div className="flex flex-col gap-3 mt-3">
+              <Link
+                href="/rating/create/professor"
+                className="bg-primary hover:text-gray-300 px-6 py-3 rounded text-base text-center"
+              >
+                Create Professor
+              </Link>
+              <Link
+                href="/rating/create/class"
+                className="bg-primary hover:text-gray-300 px-6 py-3 rounded text-base text-center"
+              >
+                Create Class
+              </Link>
+              <Link
+                href="/rating/create/school"
+                className="bg-primary hover:text-gray-300 px-6 py-3 rounded text-base text-center"
+              >
+                Create School
+              </Link>
+            </div>
           </div>
         </div>
       </main>

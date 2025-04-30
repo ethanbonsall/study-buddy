@@ -5,7 +5,8 @@ import { createSupabaseComponentClient } from "@/utils/supabase/clients/componen
 
 interface Course {
   id: string;
-  title: string;
+  major: string;
+  section: string;
 }
 
 interface Props {
@@ -99,7 +100,7 @@ export default function CreateSessionForm({ userId, onCreate }: Props) {
           <option value="">Select a course</option>
           {courses.map((course) => (
             <option key={course.id} value={course.id}>
-              {course.title}
+              {course.major} {course.section}
             </option>
           ))}
         </select>
