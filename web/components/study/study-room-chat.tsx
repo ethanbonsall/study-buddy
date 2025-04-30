@@ -120,7 +120,7 @@ export function StudyRoomChat({ roomId, user }: StudyRoomChatProps) {
                         });
 
                         const newMessage = formatMessageWithUser(
-                            payload.new,
+                            payload.new as Omit<Message, "profiles">,
                             userData?.[0]?.email
                         );
                         setMessages(prev => [...prev, newMessage]);
@@ -160,7 +160,7 @@ export function StudyRoomChat({ roomId, user }: StudyRoomChatProps) {
 
             // Add the new message immediately to the UI
             if (data) {
-                const formattedMessage = formatMessageWithUser(data, user.email);
+                const formattedMessage = formatMessageWithUser(data, user.email ?? null);
                 setMessages(prev => [...prev, formattedMessage]);
                 scrollToBottom();
             }
