@@ -3,16 +3,34 @@ import { useRouter } from "next/router";
 import { useEffect, useRef, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import ServerHeader from "@/components/server/server-header";
-import { useQuery } from "@tanstack/react-query";
-import { getServer, getServerMembers } from "@/utils/supabase/queries/server";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  getServer,
+  getServerMembers,
+  updateServerDetails,
+} from "@/utils/supabase/queries/server";
 import { createSupabaseComponentClient } from "@/utils/supabase/clients/component";
 import { getNotes } from "@/utils/supabase/queries/note";
 import { getChannels } from "@/utils/supabase/queries/channel";
 import { ServerUserSidebar } from "@/components/server/server-user-sidebar";
 import { createSupabaseServerClient } from "@/utils/supabase/clients/server-props";
 import { GetServerSidePropsContext } from "next";
-import { getCoursesForServer } from "@/utils/supabase/queries/course_connections";
+import {
+  createCourseConnection,
+  getCoursesForServer,
+} from "@/utils/supabase/queries/course_connections";
 import { Moon, Settings, Sun } from "lucide-react";
+import {
+  Sheet,
+  SheetTrigger,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
+  SheetClose,
+} from "@/components/ui/sheet";
+
+import { searchCourses } from "@/utils/supabase/queries/course";
 
 export type ServerPageProps = { user: User };
 
@@ -21,59 +39,37 @@ export default function ServerPage({ user }: ServerPageProps) {
   const { serverId } = router.query as {
     serverId: string;
   };
-  const [filterQuery, setFilterQuery] = useState<string>("");
-  const supabase = createSupabaseComponentClient();
-  // Dark mode state
-  const [darkMode, setDarkMode] = useState<boolean>(false);
 
+  const [search, setSearch] = useState({
+    school: "",
+    professor: "",
+    major: "",
+    section: "",
+  });
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const [connectedCourses, setConnectedCourses] = useState<any[]>([]);
+  const [searchResults, setSearchResults] = useState<any[]>([]);
 
-  // Initialize dark mode on component mount
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const savedMode = localStorage.getItem('darkMode');
-      if (savedMode !== null) {
-        setDarkMode(savedMode === 'true');
-      } else {
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        setDarkMode(prefersDark);
-      }
-      
-      applyDarkMode(savedMode === 'true' || 
-        (savedMode === null && window.matchMedia('(prefers-color-scheme: dark)').matches));
-    }
-  }, []);
-
-  // Toggle dark mode function
-  const toggleDarkMode = () => {
-    const newMode = !darkMode;
-    setDarkMode(newMode);
-    localStorage.setItem('darkMode', String(newMode));
-    applyDarkMode(newMode);
-  };
-
-  // Apply dark mode to document - uses the .dark class
-  const applyDarkMode = (isDark: boolean) => {
-    if (isDark) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
+  const handleSearch = async () => {
+    try {
+      const results = await searchCourses(search);
+      setSearchResults(results);
+    } catch (err) {
+      console.error("Search failed:", err);
     }
   };
 
-  useEffect(() => {
-    const fetchConnectedCourses = async () => {
-      if (!serverId) return;
-      try {
-        const courses = await getCoursesForServer(serverId);
-        setConnectedCourses(courses);
-      } catch (err) {
-        console.error("Failed to fetch connected courses:", err);
-      }
-    };
-    fetchConnectedCourses();
-  }, [serverId]);
+  const handleAddCourse = async (courseId: string) => {
+    if (!serverId) return;
+    try {
+      await createCourseConnection({
+        server_id: serverId,
+        course_id: courseId,
+      });
+      alert("Course added to server!");
+    } catch (err) {
+      console.error("Failed to connect course:", err);
+    }
+  };
 
   const { data: server } = useQuery({
     queryKey: ["server", serverId],
@@ -99,6 +95,104 @@ export default function ServerPage({ user }: ServerPageProps) {
   const hasSubscribedPresence = useRef<boolean>(false);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const presenceRef = useRef<any>(null);
+
+  const [serverDetails, setServerDetails] = useState({
+    name: "",
+    school: "",
+    description: "",
+  });
+
+  useEffect(() => {
+    if (server) {
+      setServerDetails({
+        name: server.name ?? "",
+        school: server.school ?? "",
+        description: server.description ?? "",
+      });
+    }
+  }, [server]);
+
+  const handleUpdateServer = async () => {
+    if (!serverId) return;
+    try {
+      await updateServerDetails(supabase, serverId, {
+        name: serverDetails.name,
+        school: serverDetails.school,
+        description: serverDetails.description,
+      });
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      queryClient.setQueryData(["server", serverId], (old: any) => ({
+        ...old,
+        name: serverDetails.name,
+        school: serverDetails.school,
+        description: serverDetails.description,
+      }));
+      alert("Server details updated!");
+    } catch (err) {
+      console.error("Failed to update server:", err);
+      alert("Failed to update server.");
+    }
+  };
+
+  const [filterQuery, setFilterQuery] = useState<string>("");
+  const queryClient = useQueryClient();
+  const supabase = createSupabaseComponentClient();
+  // Dark mode state
+  const [darkMode, setDarkMode] = useState<boolean>(false);
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const [connectedCourses, setConnectedCourses] = useState<any[]>([]);
+
+  // Initialize dark mode on component mount
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const savedMode = localStorage.getItem("darkMode");
+      if (savedMode !== null) {
+        setDarkMode(savedMode === "true");
+      } else {
+        const prefersDark = window.matchMedia(
+          "(prefers-color-scheme: dark)"
+        ).matches;
+        setDarkMode(prefersDark);
+      }
+
+      applyDarkMode(
+        savedMode === "true" ||
+          (savedMode === null &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches)
+      );
+    }
+  }, []);
+
+  // Toggle dark mode function
+  const toggleDarkMode = () => {
+    const newMode = !darkMode;
+    setDarkMode(newMode);
+    localStorage.setItem("darkMode", String(newMode));
+    applyDarkMode(newMode);
+  };
+
+  // Apply dark mode to document - uses the .dark class
+  const applyDarkMode = (isDark: boolean) => {
+    if (isDark) {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+  };
+
+  useEffect(() => {
+    const fetchConnectedCourses = async () => {
+      if (!serverId) return;
+      try {
+        const courses = await getCoursesForServer(serverId);
+        setConnectedCourses(courses);
+      } catch (err) {
+        console.error("Failed to fetch connected courses:", err);
+      }
+    };
+    fetchConnectedCourses();
+  }, [serverId]);
 
   useEffect(() => {
     if (!serverId || !user.id || !user || hasSubscribedPresence.current) return;
@@ -166,12 +260,13 @@ export default function ServerPage({ user }: ServerPageProps) {
               )}
             </div>
 
-            {/* Settings and Dark Mode Buttons */}
             <div className="flex space-x-2">
               <button
                 onClick={toggleDarkMode}
                 className="p-3 rounded-full bg-secondary/50 hover:bg-secondary transition"
-                title={darkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
+                title={
+                  darkMode ? "Switch to Light Mode" : "Switch to Dark Mode"
+                }
               >
                 {darkMode ? (
                   <Sun className="w-8 h-8 text-primary" />
@@ -179,13 +274,139 @@ export default function ServerPage({ user }: ServerPageProps) {
                   <Moon className="w-8 h-8 text-primary" />
                 )}
               </button>
-              <button
-                onClick={() => router.push(`/${serverId}/home/settings`)}
-                className="p-3 rounded-full hover:bg-muted/40 transition"
-                title="Server Settings"
-              >
-                <Settings className="w-8 h-8" />
-              </button>
+
+              <Sheet>
+                <SheetTrigger asChild>
+                  <button className="bg-secondary/50 hover:bg-secondary text-text px-6 py-3 rounded-full shadow-lg">
+                    <Settings></Settings>
+                  </button>
+                </SheetTrigger>
+
+                <SheetContent
+                  side="right"
+                  className="w-full max-w-md overflow-auto"
+                >
+                  <SheetHeader>
+                    <SheetTitle>Edit Server Info</SheetTitle>
+                    <SheetDescription>
+                      Update server details and manage course connections.
+                    </SheetDescription>
+                  </SheetHeader>
+
+                  <div className="mt-6 space-y-6">
+                    {/* Edit Server Info */}
+                    <div className="space-y-4">
+                      <input
+                        className="w-full p-3 rounded-md bg-muted text-text placeholder:text-muted-foreground border border-muted/30"
+                        placeholder="Server Name"
+                        value={serverDetails.name}
+                        onChange={(e) =>
+                          setServerDetails({
+                            ...serverDetails,
+                            name: e.target.value,
+                          })
+                        }
+                      />
+                      <input
+                        className="w-full p-3 rounded-md bg-muted text-text placeholder:text-muted-foreground border border-muted/30"
+                        placeholder="School"
+                        value={serverDetails.school}
+                        onChange={(e) =>
+                          setServerDetails({
+                            ...serverDetails,
+                            school: e.target.value,
+                          })
+                        }
+                      />
+                      <textarea
+                        className="w-full p-3 rounded-md bg-muted text-text placeholder:text-muted-foreground border border-muted/30"
+                        placeholder="Description"
+                        rows={3}
+                        value={serverDetails.description}
+                        onChange={(e) =>
+                          setServerDetails({
+                            ...serverDetails,
+                            description: e.target.value,
+                          })
+                        }
+                      />
+                      <button
+                        onClick={handleUpdateServer}
+                        className="w-full bg-primary/70 hover:bg-primary text-text py-3 rounded-md"
+                      >
+                        Save Server Info
+                      </button>
+                    </div>
+
+                    <hr className="border-muted/30" />
+
+                    {/* Course Search */}
+                    <div className="space-y-4">
+                      <h3 className="text-lg font-semibold">
+                        Search & Add Courses
+                      </h3>
+                      <input
+                        className="w-full p-3 rounded-md bg-muted text-text placeholder:text-muted-foreground border border-muted/30"
+                        placeholder="School name"
+                        value={search.school}
+                        onChange={(e) =>
+                          setSearch({ ...search, school: e.target.value })
+                        }
+                      />
+                      <input
+                        className="w-full p-3 rounded-md bg-muted text-text placeholder:text-muted-foreground border border-muted/30"
+                        placeholder="Major"
+                        value={search.major}
+                        onChange={(e) =>
+                          setSearch({ ...search, major: e.target.value })
+                        }
+                      />
+                      <input
+                        className="w-full p-3 rounded-md bg-muted text-text placeholder:text-muted-foreground border border-muted/30"
+                        placeholder="Section"
+                        value={search.section}
+                        onChange={(e) =>
+                          setSearch({ ...search, section: e.target.value })
+                        }
+                      />
+                      <button
+                        onClick={handleSearch}
+                        className="w-full bg-primary/70 hover:bg-primary text-text py-3 rounded-md"
+                      >
+                        Search
+                      </button>
+
+                      {/* Course Results */}
+                      {searchResults.length > 0 && (
+                        <ul className="space-y-3">
+                          {searchResults.map((course) => (
+                            <li
+                              key={course.id}
+                              className="flex justify-between items-center p-3 rounded-md bg-muted/10 border border-muted"
+                            >
+                              <span className="text-text">
+                                {course.major} {course.section}
+                              </span>
+                              <button
+                                onClick={() => handleAddCourse(course.id)}
+                                className="bg-primary text-text px-4 py-2 rounded-md text-sm"
+                              >
+                                Add
+                              </button>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  </div>
+
+                  <SheetClose asChild>
+                    <button className="w-full mt-6 bg-primary/70 hover:bg-primary text-text py-3 rounded-md">
+                      Close Settings
+                    </button>
+                  </SheetClose>
+                </SheetContent>
+              </Sheet>
             </div>
           </div>
 
@@ -200,7 +421,7 @@ export default function ServerPage({ user }: ServerPageProps) {
                       key={course.id}
                       className="p-5 border rounded-xl text-xl font-semibold bg-muted/10 shadow-sm"
                     >
-                      {course.major} – Section {course.section}
+                      {course.major} {course.section}
                     </li>
                   ))}
                 </ul>
@@ -224,6 +445,7 @@ export default function ServerPage({ user }: ServerPageProps) {
     </div>
   );
 }
+
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const supabase = createSupabaseServerClient(context);
   const { data: userData, error } = await supabase.auth.getUser();

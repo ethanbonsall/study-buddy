@@ -6,8 +6,9 @@ export interface StudyRoom {
   created_at: string;
   updated_at: string;
   course?: {
+    major: string;
+    section: string;
     id: string;
-    title: string;
   };
   participant_count?: number;
 }

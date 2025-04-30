@@ -5,6 +5,7 @@ export interface StudySession {
   course_id: string;
   owner: string;
   course?: {
-    title: string;
+    major: string;
+    section: string;
   };
 }

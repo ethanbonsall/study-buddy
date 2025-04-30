@@ -22,7 +22,7 @@ export default function StudySessionsPage() {
           id: "mock-1",
           title: "CHEMISTRY STUDY",
           course_id: "mock-course-id",
-          course: { title: "Davis Library" },
+          course: { major: "Study", section: "110" },
           owner: "fake-user-id",
           time: new Date().toISOString(),
         },
@@ -30,7 +30,7 @@ export default function StudySessionsPage() {
           id: "mock-2",
           title: "CHEMISTRY STUDY",
           course_id: "mock-course-id",
-          course: { title: "Sitterson Hall FB009" },
+          course: { major: "math", section: "110" },
           owner: "fake-user-id",
           time: new Date(Date.now() + 3600000).toISOString(),
         },
@@ -41,7 +41,7 @@ export default function StudySessionsPage() {
     setUserId(user.id);
     const { data } = await supabase
       .from("session")
-      .select("*, course(title)")
+      .select("*, course(major, section)")
       .order("time", { ascending: false });
 
     if (data) setSessions(data as StudySession[]);

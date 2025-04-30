@@ -98,8 +98,14 @@ export default function SessionCard({ session, userId, onDelete }: Props) {
   }, [session.id, userId, fetchRsvps, supabase]);
 
   const handleDelete = async () => {
-    await supabase.from("session_connection").delete().eq("session_id", session.id);
-    const { error } = await supabase.from("session").delete().eq("id", session.id);
+    await supabase
+      .from("session_connection")
+      .delete()
+      .eq("session_id", session.id);
+    const { error } = await supabase
+      .from("session")
+      .delete()
+      .eq("id", session.id);
     if (!error && onDelete) onDelete();
   };
 
@@ -128,7 +134,7 @@ export default function SessionCard({ session, userId, onDelete }: Props) {
       </div>
 
       <div className="text-sm text-gray-600 mb-4">
-        {session.course?.title || "Course TBD"}
+        {`${session.course?.major} ${session.course?.section}`}
       </div>
 
       <div className="mb-4">

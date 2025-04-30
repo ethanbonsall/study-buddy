@@ -3,15 +3,24 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { createSupabaseComponentClient } from "@/utils/supabase/clients/component";
 
 interface CreateStudyRoomFormProps {
   onSuccess?: () => void;
-  courses: { id: string; title: string }[];
+  courses: { id: string; major: string; section: string }[];
 }
 
-export function CreateStudyRoomForm({ onSuccess, courses }: CreateStudyRoomFormProps) {
+export function CreateStudyRoomForm({
+  onSuccess,
+  courses,
+}: CreateStudyRoomFormProps) {
   const [loading, setLoading] = useState(false);
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
@@ -54,7 +63,7 @@ export function CreateStudyRoomForm({ onSuccess, courses }: CreateStudyRoomFormP
           required
         />
       </div>
-      
+
       <div>
         <Label htmlFor="description">Description</Label>
         <Textarea
@@ -74,7 +83,7 @@ export function CreateStudyRoomForm({ onSuccess, courses }: CreateStudyRoomFormP
           <SelectContent>
             {courses.map((course) => (
               <SelectItem key={course.id} value={course.id}>
-                {course.title}
+                {course.major} {course.section}
               </SelectItem>
             ))}
           </SelectContent>
